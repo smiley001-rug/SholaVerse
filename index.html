@@ -2,802 +2,557 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#091225">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
 <title>SholaVerse | Explore Beyond Boundaries</title>
-<meta name="description" content="Discover AI, technology, Web3, blockchain, cryptocurrency, digital business, online learning, books and opportunities with SholaVerse.">
+<meta name="description" content="Explore AI, technology, Web3, crypto, airdrops, DeFi, digital business, online opportunities and digital education.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
- --bg:#091225;--surface:#111e35;--surface2:#192a44;
- --text:#f5f7ff;--muted:#aab8ce;--blue:#438cff;
- --cyan:#19d9e8;--purple:#9367ff;--border:rgba(255,255,255,.1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
-a{text-decoration:none;color:inherit}
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--text:#edf4ff;--muted:#a7b6cc;--accent:#5ce1c6;--blue:#69aaff;--line:#263851}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.container{width:min(1200px,93%);margin:auto}
-header{position:sticky;top:0;z-index:100;background:#091225f5;border-bottom:1px solid var(--border)}
-.top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:26px;font-weight:900;white-space:nowrap}
-.logo span{color:var(--cyan)}
-nav{display:flex;gap:13px;align-items:center}
-nav a{font-size:13px;color:var(--muted);white-space:nowrap}
-nav a:hover{color:var(--cyan)}
-.menu{display:none;background:none;color:white;border:0;font-size:27px}
-input,textarea,select{width:100%;padding:12px;background:#091529;color:white;border:1px solid var(--border);border-radius:9px;margin:7px 0 14px}
-textarea{min-height:120px}
-label{font-size:13px;color:var(--muted)}
-option{background:#111e35;color:white}
-.btn{display:inline-block;padding:11px 17px;border:0;border-radius:9px;background:linear-gradient(110deg,var(--blue),var(--purple));color:white;font-weight:bold}
-.btn.alt{background:var(--surface2);border:1px solid var(--border)}
-.btn.small{padding:8px 12px;font-size:12px}
-.btn.danger{background:#8b2635}
-.hero{padding:90px 0;background:radial-gradient(circle at 80% 20%,#294c8655,transparent 35%),radial-gradient(circle at 15% 80%,#6746a844,transparent 35%)}
-.badge,.tag{color:var(--cyan);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
-.hero h1{font-size:clamp(42px,7vw,78px);line-height:1.1;margin:15px 0}
-.gradient{background:linear-gradient(90deg,var(--cyan),#8d9fff,var(--purple));color:transparent;background-clip:text}
-.hero p{max-width:760px;color:var(--muted);font-size:17px;margin:20px 0}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-section{padding:58px 0}
-.sectionhead{margin-bottom:25px}
-.sectionhead h2{font-size:32px;margin:5px 0}
-.sectionhead p,.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
-.card{background:linear-gradient(145deg,var(--surface),#101b30);border:1px solid var(--border);padding:19px;border-radius:15px;min-width:0}
-.card h3{margin:8px 0}
-.card p{color:var(--muted);font-size:14px}
-.card:hover{border-color:#438cff88}
-.icon{font-size:30px}
-.price{font-size:24px;font-weight:bold;margin:10px 0}
-.cover{height:190px;border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#173d70,#593e85);border:1px solid #ffffff22}
-.cover strong{font-size:19px;line-height:1.3}
-.cover small{letter-spacing:2px}
-.product{display:flex;flex-direction:column;gap:10px}
-.product .btn{margin-top:auto}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.toolbar input,.toolbar select{max-width:250px}
-.panel{background:var(--surface);border:1px solid var(--border);padding:23px;border-radius:15px}
-.form{max-width:760px;margin:auto}
-.adslot{border:1px dashed #596983;padding:25px;text-align:center;border-radius:12px;color:var(--muted)}
-.notice{font-size:12px;color:var(--muted);margin-top:15px}
-.hidden{display:none!important}
-.page{display:none;min-height:70vh}
-.page.active{display:block}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.tabs button{padding:9px 13px;border:1px solid var(--border);background:var(--surface2);color:white;border-radius:8px}
-footer{background:#050a14;border-top:1px solid var(--border);padding:40px 0;margin-top:30px}
-.footergrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:25px}
-footer a{display:block;color:var(--muted);font-size:14px;margin:6px 0}
+button,.btn{background:var(--accent);color:#06131b;border:0;border-radius:9px;padding:11px 16px;font-weight:bold;cursor:pointer;display:inline-block}
+button.secondary,.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+header{position:sticky;top:0;background:#08111fee;backdrop-filter:blur(12px);z-index:10;border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;color:var(--accent)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{background:transparent;color:var(--muted);padding:8px;font-weight:600}
+nav button:hover{color:var(--accent)}
+main{max-width:1200px;margin:auto;padding:24px 18px 90px}
+.page{display:none}.page.active{display:block}
+.hero{padding:65px 25px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 85% 10%,#17445a,transparent 35%),linear-gradient(130deg,#10223a,#091321)}
+.eyebrow{color:var(--accent);font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.08;margin:12px 0}
+h2{font-size:30px;margin-top:35px}
+h3{margin:8px 0}
+p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px}
+.card p{margin-bottom:12px}
+.tag{font-size:12px;color:var(--accent);text-transform:uppercase;font-weight:bold}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+input,textarea,select{width:100%;padding:12px;background:#091522;border:1px solid var(--line);border-radius:9px;color:white;margin:6px 0 14px}
+textarea{min-height:110px}
+label{font-size:14px;color:var(--muted)}
+form{max-width:650px}
+.notice{padding:14px;border:1px solid #526b8a;border-radius:10px;background:#10243a;color:#d8eaff;margin:15px 0}
+.warning{border-color:#8b6b36;background:#302513}
+.status{color:var(--accent);font-size:13px}
+footer{border-top:1px solid var(--line);padding:30px 18px;text-align:center;color:var(--muted)}
+footer a{color:var(--accent)}
 .bottom{display:none}
-.modal{position:fixed;inset:0;background:#000b;z-index:200;display:none;place-items:center;padding:15px}
-.modal.show{display:grid}
-.modalbox{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:24px;width:min(460px,100%);max-height:90vh;overflow:auto}
-.modalhead{display:flex;justify-content:space-between;margin-bottom:15px}
-.close{background:none;border:0;color:white;font-size:25px}
-#toast{display:none;position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#203452;padding:13px 18px;border-radius:9px;z-index:500;max-width:90%;text-align:center}
-.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#233e5c;color:#9fe8ff;font-size:11px}
-hr{border-color:var(--border)}
-@media(max-width:1050px){nav{gap:9px}nav a{font-size:12px}}
-@media(max-width:850px){
- nav{display:none;position:absolute;top:72px;left:0;right:0;background:#0d1930;padding:20px;flex-direction:column;align-items:flex-start;max-height:80vh;overflow:auto}
- nav.open{display:flex}.menu{display:block}.top{flex-wrap:wrap}
- .bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#101c31;border-top:1px solid var(--border);z-index:150;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
- .bottom button{background:none;border:0;color:var(--muted);font-size:11px}
- .bottom span{display:block;font-size:20px}
- body{padding-bottom:68px}.hero{padding:65px 0}section{padding:43px 0}
-}
+.hidden{display:none!important}
+.small{font-size:13px}
+@media(max-width:720px){.nav{align-items:flex-start}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}.hero{padding:40px 20px}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:#091321f5;border-top:1px solid var(--line);justify-content:space-around;padding:9px 2px;z-index:20}.bottom button{background:transparent;color:var(--muted);padding:7px;font-size:12px}main{padding-bottom:100px}}
 </style>
 </head>
 <body>
-
 <header>
- <div class="container top">
-  <a href="#" class="logo" onclick="showPage('home')">Shola<span>Verse</span></a>
-  <button class="menu" onclick="toggleMenu()">☰</button>
-  <nav id="nav">
-   <a href="#" onclick="showPage('home')">Home</a>
-   <a href="#" onclick="showPage('explore')">Explore</a>
-   <a href="#" onclick="showPage('books')">Books</a>
-   <a href="#" onclick="showPage('courses')">Courses</a>
-   <a href="#" onclick="showPage('articles')">Articles</a>
-   <a href="#" onclick="showPage('affiliate')">Affiliate</a>
-   <a href="#" onclick="showPage('advertise')">Advertise</a>
-   <a href="#" onclick="showPage('services')">Services</a>
-   <a href="#" onclick="showPage('account')">Account</a>
-   <a href="https://www.youtube.com/@SHOLAVERSETV" target="_blank" rel="noopener noreferrer">YouTube</a>
-  </nav>
- </div>
+<div class="nav">
+<a class="logo" href="#" onclick="showPage('home')">SholaVerse</a>
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('explore')">Explore</button>
+<button onclick="showPage('books')">Books</button>
+<button onclick="showPage('courses')">Courses</button>
+<button onclick="showPage('articles')">Articles</button>
+<button onclick="showPage('affiliate')">Affiliate</button>
+<button onclick="showPage('advertise')">Advertise</button>
+<button onclick="showPage('services')">Services</button>
+<button onclick="showPage('account')">Account</button>
+<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/@SHOLAVERSETV">YouTube</a>
+</nav>
+</div>
 </header>
 
 <main>
-
-<!-- HOME -->
-<div class="page active" id="home">
- <div class="hero"><div class="container">
-  <div class="badge">A GLOBAL DIGITAL PLATFORM</div>
-  <h1>Explore Beyond<br><span class="gradient">Boundaries.</span></h1>
-  <p>Discover Artificial Intelligence, Technology, Web3, Blockchain, Cryptocurrency, DeFi, NFTs, Digital Business, Online Opportunities, Educational Resources and Digital Innovation.</p>
-  <div class="actions">
-   <button class="btn" onclick="showPage('explore')">Explore SholaVerse</button>
-   <button class="btn alt" onclick="showPage('books')">Digital Books</button>
-   <button class="btn alt" onclick="showPage('courses')">Online Courses</button>
-   <a class="btn alt" href="https://www.youtube.com/@SHOLAVERSETV" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
-  </div>
- </div></div>
-
- <section><div class="container"><div class="adslot">
-  Advertisement placement — Google AdSense activation pending approval.
- </div></div></section>
-
- <section><div class="container">
-  <div class="sectionhead"><div class="tag">WELCOME TO SHOLAVERSE</div>
-   <h2>Knowledge Meets <span class="gradient">Opportunity.</span></h2>
-   <p>One destination for digital learning, innovation and growth.</p>
-  </div>
-  <div class="grid">
-   <div class="card"><div class="icon">🌍</div><h3>Explore Globally</h3><p>Discover ideas and innovation from around the world.</p></div>
-   <div class="card"><div class="icon">📚</div><h3>Learn & Grow</h3><p>Explore books, tutorials and educational resources.</p></div>
-   <div class="card"><div class="icon">🚀</div><h3>Build Your Future</h3><p>Develop practical digital and business skills.</p></div>
-   <div class="card"><div class="icon">💡</div><h3>Stay Informed</h3><p>Keep up with technology and digital opportunities.</p></div>
-  </div>
- </div></section>
-
- <section><div class="container">
-  <div class="sectionhead"><h2>Explore Our World</h2><p>Choose your destination.</p></div>
-  <div class="grid">
-   <div class="card"><div class="icon">📚</div><h3>Digital Bookstore</h3><p>Educational resources and digital books.</p><button class="btn small" onclick="showPage('books')">Visit Bookstore</button></div>
-   <div class="card"><div class="icon">🎓</div><h3>SholaVerse Academy</h3><p>Structured online courses and lessons.</p><button class="btn small" onclick="showPage('courses')">Visit Academy</button></div>
-   <div class="card"><div class="icon">🤝</div><h3>Affiliate Marketplace</h3><p>Discover recommended digital and physical products.</p><button class="btn small" onclick="showPage('affiliate')">Explore Products</button></div>
-   <div class="card"><div class="icon">📢</div><h3>Advertise</h3><p>Promote your business with SholaVerse.</p><button class="btn small" onclick="showPage('advertise')">Advertise Now</button></div>
-  </div>
- </div></section>
+<section id="home" class="page active">
+<div class="hero">
+<div class="eyebrow">A GLOBAL DIGITAL PLATFORM</div>
+<h1>Explore Beyond<br>Boundaries.</h1>
+<p>Discover Artificial Intelligence, Technology, Web3, Blockchain, Cryptocurrency, Digital Business, Online Opportunities and Digital Education.</p>
+<button onclick="showPage('explore')">Explore SholaVerse</button>
+<a class="btn secondary" href="https://www.youtube.com/@SHOLAVERSETV" target="_blank" rel="noopener">Watch on YouTube</a>
 </div>
+<div class="notice">Learn • Explore • Grow. SholaVerse brings digital knowledge, research, opportunities and services together.</div>
+<h2>Explore our world</h2>
+<div class="grid">
+<div class="card"><span class="tag">01</span><h3>Artificial Intelligence</h3><p>AI tools, automation, machine learning and practical guides.</p><button onclick="showPage('explore')">Explore</button></div>
+<div class="card"><span class="tag">02</span><h3>Technology</h3><p>Technology news, tutorials, software and innovation.</p><button onclick="showPage('explore')">Explore</button></div>
+<div class="card"><span class="tag">03</span><h3>Web3 & Crypto</h3><p>Airdrops, DeFi, blockchain, wallets and project research.</p><button onclick="showPage('web3')">Explore Web3</button></div>
+<div class="card"><span class="tag">04</span><h3>Digital Business</h3><p>Online business, entrepreneurship and affiliate marketing.</p><button onclick="showPage('explore')">Explore</button></div>
+</div>
+<div class="notice warning"><strong>Advertising notice:</strong> Google AdSense is not active until the site is reviewed and approved and the real ad code is installed.</div>
+</section>
 
-<!-- EXPLORE -->
-<div class="page" id="explore"><section><div class="container">
- <div class="sectionhead"><div class="tag">DISCOVER</div><h2>Explore Our Universe</h2><p>Explore subjects across the digital world.</p></div>
- <div class="grid" id="categoryGrid"></div>
-</div></section></div>
+<section id="explore" class="page">
+<h2>Explore SholaVerse</h2>
+<p>Knowledge, research, tutorials and opportunities across the digital world.</p>
+<div class="grid" id="exploreGrid"></div>
+</section>
 
-<!-- BOOKS -->
-<div class="page" id="books"><section><div class="container">
- <div class="sectionhead"><div class="tag">SHOLAVERSE LIBRARY</div><h2>Digital <span class="gradient">Bookstore.</span></h2><p>Explore books across ten educational categories.</p></div>
- <div class="toolbar">
-  <input id="bookSearch" placeholder="Search books..." oninput="renderBooks()">
-  <select id="bookCategory" onchange="renderBooks()"><option value="All">All Categories</option></select>
-  <select id="bookType" onchange="renderBooks()"><option value="All">All Books</option><option value="Free">Free</option><option value="Premium">Premium</option></select>
-  <select id="currency" onchange="renderBooks()">
-   <option value="NGN">NGN ₦</option><option value="USD">USD $</option><option value="GBP">GBP £</option><option value="EUR">EUR €</option><option value="CAD">CAD C$</option><option value="AUD">AUD A$</option><option value="GHS">GHS GH₵</option><option value="ZAR">ZAR R</option><option value="KES">KES KSh</option><option value="INR">INR ₹</option>
-  </select>
- </div>
- <div class="grid" id="bookGrid"></div>
- <p class="notice">Catalogue entries are previews, not completed books. A real manuscript must be uploaded and checkout connected before any book is sold or downloaded. International prices are configured retail prices, not live exchange rates.</p>
-</div></section></div>
+<section id="web3" class="page">
+<div class="hero"><div class="eyebrow">WEB3 KNOWLEDGE HUB</div><h1>Explore Web3.</h1><p>Understand decentralised technology, discover opportunities and learn how blockchain ecosystems work.</p></div>
+<div class="notice warning"><strong>Risk reminder:</strong> Airdrops and crypto opportunities are not guaranteed income. Never share your seed phrase or private keys. Verify every project through official sources.</div>
+<h2>Web3 topics</h2>
+<div class="grid" id="web3Grid"></div>
+<h2>Airdrop research and guides</h2>
+<div class="grid">
+<div class="card"><h3>Confirmed Airdrops</h3><p>Projects with officially announced token or reward distributions.</p></div>
+<div class="card"><h3>Potential Airdrops</h3><p>Research into projects without confirmed token distributions. Clearly labelled speculative.</p></div>
+<div class="card"><h3>Retroactive Airdrops</h3><p>Understand historical activity, eligibility and retroactive reward models.</p></div>
+<div class="card"><h3>Testnet Campaigns</h3><p>Learn how to use test networks safely and understand possible rewards.</p></div>
+<div class="card"><h3>Mainnet Campaigns</h3><p>Research live blockchain campaigns and participation requirements.</p></div>
+<div class="card"><h3>Airdrop Farming Guides</h3><p>Wallet preparation, task tracking, ecosystem research and responsible participation.</p></div>
+<div class="card"><h3>Eligibility & Claiming</h3><p>Snapshots, claim periods, wallet checks and official claim instructions.</p></div>
+<div class="card"><h3>Wallet Security</h3><p>Wallet setup, seed phrase protection, approvals and scam prevention.</p></div>
+<div class="card"><h3>DeFi</h3><p>DEXs, staking, lending, borrowing, liquidity pools and yield farming.</p></div>
+<div class="card"><h3>Blockchain</h3><p>Layer 1, Layer 2, consensus, smart contracts and interoperability.</p></div>
+<div class="card"><h3>NFTs & DAOs</h3><p>Digital collectibles, decentralised communities and governance.</p></div>
+<div class="card"><h3>Web3 Gaming</h3><p>Blockchain games, digital assets and gaming economies.</p></div>
+<div class="card"><h3>Tokenomics</h3><p>Token supply, allocation, vesting, utility and incentives.</p></div>
+<div class="card"><h3>On-chain Research</h3><p>Wallet activity, blockchain explorers, analytics and project evaluation.</p></div>
+<div class="card"><h3>Bridges & Interoperability</h3><p>Cross-chain technology, bridge risks and network connections.</p></div>
+<div class="card"><h3>Web3 News</h3><p>Research-backed developments, updates and ecosystem analysis.</p></div>
+</div>
+<p class="small">Project listings and research will be published as verified articles. SholaVerse does not guarantee rewards or investment returns.</p>
+</section>
 
-<!-- COURSES -->
-<div class="page" id="courses"><section><div class="container">
- <div class="sectionhead"><div class="tag">SHOLAVERSE ACADEMY</div><h2>Online <span class="gradient">Courses.</span></h2><p>A separate learning centre for structured lessons and practical skills.</p></div>
- <div class="toolbar">
-  <input id="courseSearch" placeholder="Search courses..." oninput="renderCourses()">
-  <select id="courseCategory" onchange="renderCourses()"><option value="All">All Categories</option></select>
- </div>
- <div class="grid" id="courseGrid"></div>
- <p class="notice">Course listings are previews. Lessons, enrolment, certificates and progress tracking will become active after course content and payment systems are connected.</p>
-</div></section></div>
+<section id="books" class="page">
+<div class="section-head"><h2>Digital Bookstore</h2><input id="bookSearch" placeholder="Search books..." style="max-width:260px" oninput="loadBooks()"></div>
+<div id="booksList" class="grid"></div>
+</section>
 
-<!-- ARTICLES -->
-<div class="page" id="articles"><section><div class="container">
- <div class="sectionhead"><div class="tag">KNOWLEDGE & UPDATES</div><h2>Articles & News</h2><p>Technology, Web3, AI and digital business updates.</p></div>
- <div class="grid" id="articleGrid"><div class="card">Loading articles...</div></div>
-</div></section></div>
+<section id="courses" class="page">
+<h2>Online Courses</h2>
+<p>Practical digital education. Course listings will appear here when published.</p>
+<div id="coursesList" class="grid"></div>
+</section>
 
-<!-- AFFILIATE -->
-<div class="page" id="affiliate"><section><div class="container">
- <div class="sectionhead"><div class="tag">PARTNER RECOMMENDATIONS</div><h2>Affiliate <span class="gradient">Marketplace.</span></h2><p>Discover useful digital tools, software, educational products and services.</p></div>
+<section id="articles" class="page">
+<h2>Articles & Research</h2>
+<p>Educational articles, technology updates and practical tutorials.</p>
+<div id="articlesList" class="grid"></div>
+</section>
 
- <div class="grid">
-  <div class="card"><div class="icon">🤖</div><h3>AI Tools</h3><p>AI writing, design, automation and productivity tools.</p></div>
-  <div class="card"><div class="icon">💻</div><h3>Website & Hosting</h3><p>Website hosting, domains and website builders.</p></div>
-  <div class="card"><div class="icon">📊</div><h3>Business Software</h3><p>Business, marketing and productivity software.</p></div>
-  <div class="card"><div class="icon">🎓</div><h3>Digital Education</h3><p>Books, courses and learning platforms.</p></div>
- </div>
+<section id="affiliate" class="page">
+<h2>Affiliate Marketplace</h2>
+<p>Explore products and services through our partner links. Some links may earn SholaVerse a commission.</p>
+<div class="grid">
+<div class="card"><span class="tag">Jumia JForce</span><h3>Shop with Jumia</h3><p>Use the SholaVerse JForce share link. It may open the Jumia app or request installation.</p><a class="btn" href="https://jforce.jumia.com.ng/s/5TMw2b3" target="_blank" rel="noopener sponsored">Shop with Jumia</a></div>
+<div class="card"><h3>Browse Jumia Website</h3><p>Ordinary category browsing links. These are not individually tracked commission links.</p><a class="btn secondary" href="https://www.jumia.com.ng/" target="_blank" rel="noopener">Visit Jumia</a></div>
+<div class="card"><h3>Selar Affiliate Network</h3><p>Explore digital products and creator affiliate opportunities.</p><a class="btn" href="https://affiliates.selar.com/" target="_blank" rel="noopener sponsored">Visit Selar Affiliates</a></div>
+<div class="card"><h3>Impact</h3><p>Discover affiliate partnership opportunities.</p><a class="btn secondary" href="https://impact.com/" target="_blank" rel="noopener sponsored">Visit Impact</a></div>
+<div class="card"><h3>PartnerStack</h3><p>Explore software and technology partnerships.</p><a class="btn secondary" href="https://partnerstack.com/" target="_blank" rel="noopener sponsored">Visit PartnerStack</a></div>
+<div class="card"><h3>CJ Affiliate</h3><p>Explore publisher and advertiser partnerships.</p><a class="btn secondary" href="https://www.cj.com/" target="_blank" rel="noopener sponsored">Visit CJ</a></div>
+</div>
+<div class="notice">Affiliate tracking and commissions only apply where the programme has approved SholaVerse and supplied a valid tracked link.</div>
+</section>
 
- <!-- JUMIA SHOPPING CENTRE -->
- <section style="padding-bottom:10px">
-  <div class="panel">
-   <div class="tag">SHOPPING PARTNER</div>
-   <h2>SholaVerse × <span class="gradient">Jumia.</span></h2>
-   <p class="muted">Explore phones, computers, electronics, fashion, home products and more through Jumia.</p>
-   <div class="actions" style="margin:18px 0">
-    <a class="btn" href="https://jforce.jumia.com.ng/s/5TMw2b3" target="_blank" rel="noopener noreferrer sponsored">Shop with SholaVerse on Jumia</a>
-    <a class="btn alt" href="https://www.jumia.com.ng/" target="_blank" rel="noopener noreferrer">Browse Jumia Website</a>
-   </div>
-   <div class="grid">
-    <a class="card" href="https://www.jumia.com.ng/mobile-phones/" target="_blank" rel="noopener noreferrer"><div class="icon">📱</div><h3>Phones</h3><p>Browse mobile phones.</p></a>
-    <a class="card" href="https://www.jumia.com.ng/computing/" target="_blank" rel="noopener noreferrer"><div class="icon">💻</div><h3>Computers</h3><p>Laptops and computing products.</p></a>
-    <a class="card" href="https://www.jumia.com.ng/electronics/" target="_blank" rel="noopener noreferrer"><div class="icon">🎧</div><h3>Electronics</h3><p>Explore electronic products.</p></a>
-    <a class="card" href="https://www.jumia.com.ng/fashion/" target="_blank" rel="noopener noreferrer"><div class="icon">👕</div><h3>Fashion</h3><p>Clothing and accessories.</p></a>
-    <a class="card" href="https://www.jumia.com.ng/home-office/" target="_blank" rel="noopener noreferrer"><div class="icon">🏠</div><h3>Home & Office</h3><p>Home and office products.</p></a>
-    <a class="card" href="https://www.jumia.com.ng/beauty-health/" target="_blank" rel="noopener noreferrer"><div class="icon">✨</div><h3>Beauty & Health</h3><p>Beauty and personal-care products.</p></a>
-   </div>
-   <p class="notice">JForce share link: Jumia may open its app or request app installation. The ordinary Jumia category links are browsing links, not confirmed commission-tracking links. Commission tracking depends on the applicable JForce terms and approved tracking links.</p>
-  </div>
- </section>
+<section id="advertise" class="page">
+<h2>Advertise with SholaVerse</h2>
+<p>Promote your business, product or service to our digital audience.</p>
+<div class="grid">
+<div class="card"><h3>Starter</h3><h2>₦25,000</h2><p>7-day banner campaign and business description.</p></div>
+<div class="card"><h3>Growth</h3><h2>₦50,000</h2><p>14-day banner campaign, sponsored article and product feature.</p></div>
+<div class="card"><h3>Premium</h3><h2>₦100,000</h2><p>30-day homepage promotion, sponsored article and product review.</p></div>
+<div class="card"><h3>Partnership</h3><h2>Custom</h2><p>Discuss a tailored business partnership.</p></div>
+</div>
+<div class="notice">These are proposed advertising rates. A request is not a confirmed booking. Payment and campaign activation require confirmation.</div>
+<form id="adForm">
+<label>Business name</label><input name="business_name" required>
+<label>Contact person</label><input name="contact_name">
+<label>Email</label><input name="email" type="email" required>
+<label>Website or product link</label><input name="website">
+<label>Advertising package</label><select name="package"><option>Starter</option><option>Growth</option><option>Premium</option><option>Partnership</option></select>
+<label>Budget (NGN)</label><input name="budget" type="number" min="0">
+<label>Campaign details</label><textarea name="details"></textarea>
+<button>Submit Advertising Request</button>
+<p id="adMessage"></p>
+</form>
+</section>
 
- <section style="padding-bottom:10px">
-  <div class="sectionhead"><h2>Affiliate Partners</h2><p>Programmes to explore and apply to. Approval is not yet confirmed.</p></div>
-  <div class="grid">
-   <div class="card"><h3>Impact</h3><p>Affiliate partnerships with brands and software providers.</p><a class="btn small" href="https://impact.com/partners/affiliate-partners/" target="_blank" rel="noopener noreferrer">Visit Impact</a></div>
-   <div class="card"><h3>PartnerStack</h3><p>Software, SaaS and technology partnerships.</p><a class="btn small" href="https://partnerstack.com/" target="_blank" rel="noopener noreferrer">Visit PartnerStack</a></div>
-   <div class="card"><h3>CJ Affiliate</h3><p>International brand affiliate programmes.</p><a class="btn small" href="https://www.cj.com/publisher" target="_blank" rel="noopener noreferrer">Visit CJ</a></div>
-   <div class="card"><h3>Selar Affiliate Network</h3><p>Explore affiliate opportunities for digital products.</p><a class="btn small" href="https://affiliates.selar.com/" target="_blank" rel="noopener noreferrer">Visit Selar Affiliates</a></div>
-   <div class="card"><h3>Hostinger</h3><p>Website hosting and digital infrastructure.</p><a class="btn small" href="https://www.hostinger.com/affiliates" target="_blank" rel="noopener noreferrer">Visit Hostinger</a></div>
-  </div>
- </section>
+<section id="services" class="page">
+<h2>Digital Services</h2>
+<div class="grid">
+<div class="card"><h3>Web Development</h3><p>Professional websites and digital platforms.</p></div>
+<div class="card"><h3>Programming</h3><p>Software development and technical solutions.</p></div>
+<div class="card"><h3>Digital Marketing</h3><p>Online promotion and business visibility.</p></div>
+<div class="card"><h3>Business Promotion</h3><p>Digital brand and product promotion.</p></div>
+</div>
+<form id="serviceForm">
+<label>Your name</label><input name="name" required>
+<label>Email</label><input name="email" type="email" required>
+<label>Service required</label><input name="subject" required>
+<label>Project details</label><textarea name="message" required></textarea>
+<button>Send Service Enquiry</button>
+<p id="serviceMessage"></p>
+</form>
+</section>
 
- <div class="panel">
-  <h3>Affiliate Product Listings</h3>
-  <p class="muted">Approved products and tracked links will appear here after affiliate accounts are approved and tracking links are added.</p>
-  <div id="affiliateProducts" class="grid" style="margin-top:15px"><div class="card"><p>Affiliate products are being prepared.</p></div></div>
- </div>
- <p class="notice">Affiliate disclosure: SholaVerse may earn commissions when visitors purchase qualifying products through approved affiliate links. Ordinary external links do not automatically generate commissions.</p>
-</div></section></div>
+<section id="account" class="page">
+<h2>Your SholaVerse Account</h2>
+<div id="authArea">
+<form id="loginForm">
+<h3>Login</h3>
+<label>Email</label><input name="email" type="email" required>
+<label>Password</label><input name="password" type="password" required>
+<button>Login</button>
+</form>
+<form id="registerForm">
+<h3>Create Account</h3>
+<label>Full name</label><input name="full_name" required>
+<label>Email</label><input name="email" type="email" required>
+<label>Password</label><input name="password" type="password" minlength="8" required>
+<button>Create Account</button>
+</form>
+<form id="resetForm">
+<h3>Reset Password</h3>
+<label>Email</label><input name="email" type="email" required>
+<button>Send Reset Link</button>
+</form>
+<p id="authMessage"></p>
+</div>
+<div id="userArea" class="hidden">
+<div class="card"><h3 id="userName">Welcome</h3><p id="userEmail"></p><button onclick="logout()">Logout</button></div>
+<div class="grid">
+<div class="card"><h3>My Orders</h3><div id="myOrders"></div></div>
+<div class="card"><h3>My Downloads</h3><div id="myDownloads"></div></div>
+<div class="card"><h3>Account</h3><p>Your account is connected to Supabase.</p></div>
+</div>
+<button id="adminButton" class="hidden" onclick="showPage('admin')">Admin Dashboard</button>
+<button id="ownerButton" class="hidden" onclick="showPage('owner')">Owner Dashboard</button>
+</div>
+</section>
 
-<!-- ADVERTISING -->
-<div class="page" id="advertise"><section><div class="container">
- <div class="sectionhead"><div class="tag">BUSINESS PARTNERSHIPS</div><h2>Advertise With <span class="gradient">SholaVerse.</span></h2><p>Reach an audience interested in technology, digital business and innovation.</p></div>
- <div class="grid">
-  <div class="card"><div class="tag">STARTER</div><h3>Starter Campaign</h3><div class="price">₦25,000</div><p>Banner placement<br>7-day campaign<br>Business description<br>Website link</p></div>
-  <div class="card"><div class="tag">GROWTH</div><h3>Growth Campaign</h3><div class="price">₦50,000</div><p>Website banner<br>Sponsored article<br>14-day campaign<br>Product feature</p></div>
-  <div class="card"><div class="tag">PREMIUM</div><h3>Premium Campaign</h3><div class="price">₦100,000</div><p>Homepage promotion<br>Sponsored article<br>Product review<br>30-day campaign</p></div>
-  <div class="card"><div class="tag">CUSTOM</div><h3>Business Partnership</h3><div class="price">Custom</div><p>Long-term campaigns<br>Multiple promotions<br>Affiliate opportunities<br>Custom arrangements</p></div>
- </div>
- <p class="notice">Proposed rates. Campaigns are subject to approval, availability and agreed payment terms. No results are guaranteed.</p>
- <div class="panel form" style="margin-top:30px">
-  <h3>Advertising Request Form</h3>
-  <form id="advertForm">
-   <label>Business Name</label><input name="business" required>
-   <label>Contact Person</label><input name="person" required>
-   <label>Business Email</label><input name="email" type="email" required>
-   <label>Website / Product Link</label><input name="website">
-   <label>Service Required</label><select name="service"><option>Banner Advertisement</option><option>Sponsored Article</option><option>Product Review</option><option>Homepage Promotion</option><option>Affiliate Partnership</option><option>Sponsored Content</option><option>Business Partnership</option><option>Custom Promotion</option></select>
-   <label>Package</label><select name="package"><option>Starter - ₦25,000</option><option>Growth - ₦50,000</option><option>Premium - ₦100,000</option><option>Custom</option></select>
-   <label>Estimated Budget</label><input name="budget">
-   <label>Campaign Details</label><textarea name="details" required></textarea>
-   <button class="btn">Submit Advertising Request</button>
-  </form>
- </div>
-</div></section></div>
+<section id="admin" class="page">
+<h2>Private Admin Dashboard</h2>
+<div class="notice">Access is checked through Supabase database permissions.</div>
+<div class="grid">
+<div class="card"><h3>Publish Article</h3>
+<form id="articleForm">
+<label>Title</label><input name="title" required>
+<label>Slug</label><input name="slug">
+<label>Category</label><input name="category">
+<label>Excerpt</label><textarea name="excerpt"></textarea>
+<label>Content</label><textarea name="content" required></textarea>
+<label>Status</label><select name="status"><option value="draft">Draft</option><option value="published">Published</option></select>
+<button>Save Article</button>
+</form></div>
+<div class="card"><h3>Add Book</h3>
+<form id="bookForm">
+<label>Title</label><input name="title" required>
+<label>Description</label><textarea name="description"></textarea>
+<label>Category</label><input name="category">
+<label>Price</label><input name="price" type="number" min="0" value="0">
+<label>Currency</label><select name="currency"><option>NGN</option><option>USD</option><option>GBP</option></select>
+<label>Free book?</label><select name="is_free"><option value="false">No</option><option value="true">Yes</option></select>
+<label>Publication status</label><select name="status"><option value="draft">Draft</option><option value="published">Published</option></select>
+<button>Save Book</button>
+</form></div>
+<div class="card"><h3>Manage Articles</h3><div id="adminArticles"></div></div>
+<div class="card"><h3>Manage Books</h3><div id="adminBooks"></div></div>
+<div class="card"><h3>Advertising Requests</h3><div id="adminAds"></div></div>
+<div class="card"><h3>Contact Messages</h3><div id="adminMessages"></div></div>
+</div>
+</section>
 
-<!-- SERVICES -->
-<div class="page" id="services"><section><div class="container">
- <div class="sectionhead"><div class="tag">OUR SERVICES</div><h2>Digital Services</h2><p>Digital solutions for individuals and businesses.</p></div>
- <div class="grid">
-  <div class="card"><div class="icon">💻</div><h3>Web Development</h3><p>Website design and development.</p></div>
-  <div class="card"><div class="icon">⚙️</div><h3>Programming</h3><p>Programming and software solutions.</p></div>
-  <div class="card"><div class="icon">📢</div><h3>Digital Marketing</h3><p>Digital promotion and visibility.</p></div>
-  <div class="card"><div class="icon">📊</div><h3>Business Promotion</h3><p>Brand and product promotion.</p></div>
- </div>
- <div class="panel form" style="margin-top:25px">
-  <h3>Service Enquiry</h3>
-  <form id="serviceForm">
-   <label>Name</label><input name="name" required>
-   <label>Email</label><input name="email" type="email" required>
-   <label>Service</label><select name="service"><option>Web Development</option><option>Programming</option><option>Digital Marketing</option><option>Business Promotion</option></select>
-   <label>Project Details</label><textarea name="details" required></textarea>
-   <button class="btn">Send Enquiry</button>
-  </form>
- </div>
-</div></section></div>
+<section id="owner" class="page">
+<h2>Private Owner Dashboard</h2>
+<div class="notice">Owner-only access. This dashboard is separate from the public website.</div>
+<div class="grid">
+<div class="card"><h3>Platform Overview</h3><p>Manage the SholaVerse platform and review its content and requests.</p></div>
+<div class="card"><h3>Advertising</h3><p>Review advertising enquiries and campaign status.</p></div>
+<div class="card"><h3>Orders & Payments</h3><p>Payment records are not considered successful until verified by a trusted payment backend.</p></div>
+</div>
+</section>
 
-<!-- ACCOUNT -->
-<div class="page" id="account"><section><div class="container">
- <div class="sectionhead"><div class="tag">CUSTOMER CENTRE</div><h2>My Account</h2><p>Your personal SholaVerse space.</p></div>
- <div class="panel" id="customerAccount"><p>Sign in or create an account to access your personal dashboard.</p><br><button class="btn" onclick="openAuth()">Login / Register</button></div>
-</div></section></div>
+<section id="about" class="page">
+<h2>About SholaVerse</h2><p>SholaVerse is a global digital platform for learning, exploring technology, researching opportunities and accessing digital services.</p>
+<h3>Privacy</h3><p>Account information and submitted forms are handled through the connected database. Never submit passwords, seed phrases or private wallet keys through public forms.</p>
+<h3>Affiliate Disclosure</h3><p>Some links may earn SholaVerse a commission where an affiliate programme has approved and tracked the referral.</p>
+<h3>Contact</h3><p>Use our contact and service enquiry forms to reach SholaVerse.</p>
+</section>
 
-<!-- PRIVATE ADMIN -->
-<div class="page" id="admin"><section><div class="container">
- <div class="sectionhead"><div class="tag">PRIVATE ADMINISTRATION</div><h2>Admin Dashboard</h2></div>
- <div class="panel" id="adminPanel">Checking authorization...</div>
-</div></section></div>
-
-<!-- PRIVATE OWNER -->
-<div class="page" id="owner"><section><div class="container">
- <div class="sectionhead"><div class="tag">PRIVATE OWNER CONTROL</div><h2>Owner Control Centre</h2></div>
- <div class="panel" id="ownerPanel">Checking authorization...</div>
-</div></section></div>
-
-<!-- ABOUT -->
-<div class="page" id="about"><section><div class="container">
- <div class="sectionhead"><h2>About SholaVerse</h2><p>SholaVerse is a global digital platform for education, technology, innovation and digital opportunities.</p></div>
- <div class="grid">
-  <div class="card"><h3>Privacy Policy</h3><p>Information submitted through account and contact forms is used to provide requested services. A complete policy must describe retention, cookies, third-party services and user rights.</p></div>
-  <div class="card"><h3>Terms of Use</h3><p>Users must use this platform lawfully. Educational material does not guarantee outcomes.</p></div>
-  <div class="card"><h3>Affiliate Disclosure</h3><p>SholaVerse may earn commissions from qualifying affiliate links. Affiliate relationships will be disclosed.</p></div>
-  <div class="card"><h3>Financial Disclaimer</h3><p>Investment and cryptocurrency content is educational and is not personalised financial advice.</p></div>
- </div>
-</div></section></div>
-
-<!-- CONTACT -->
-<div class="page" id="contact"><section><div class="container">
- <div class="sectionhead"><h2>Contact SholaVerse</h2><p>Send a question or business enquiry.</p></div>
- <div class="panel form"><form id="contactForm">
-  <label>Name</label><input name="name" required>
-  <label>Email</label><input name="email" type="email" required>
-  <label>Subject</label><input name="subject" required>
-  <label>Message</label><textarea name="message" required></textarea>
-  <button class="btn">Send Message</button>
- </form></div>
-</div></section></div>
-
+<section id="contact" class="page">
+<h2>Contact SholaVerse</h2>
+<form id="contactForm">
+<label>Name</label><input name="name" required>
+<label>Email</label><input name="email" type="email" required>
+<label>Subject</label><input name="subject" required>
+<label>Message</label><textarea name="message" required></textarea>
+<button>Send Message</button><p id="contactMessage"></p>
+</form>
+</section>
 </main>
 
-<footer><div class="container">
- <div class="footergrid">
-  <div><a class="logo" href="#" onclick="showPage('home')">Shola<span>Verse</span></a><p class="muted">Explore Beyond Boundaries.</p><p class="notice">Learn • Explore • Grow.</p></div>
-  <div><h3>Discover</h3><a href="#" onclick="showPage('explore')">Explore</a><a href="#" onclick="showPage('books')">Books</a><a href="#" onclick="showPage('courses')">Courses</a><a href="#" onclick="showPage('articles')">Articles</a></div>
-  <div><h3>Business</h3><a href="#" onclick="showPage('affiliate')">Affiliate Marketplace</a><a href="#" onclick="showPage('advertise')">Advertise</a><a href="#" onclick="showPage('services')">Services</a><a href="#" onclick="showPage('contact')">Contact</a></div>
-  <div><h3>Information</h3><a href="#" onclick="showPage('about')">About & Policies</a><a href="https://www.youtube.com/@SHOLAVERSETV" target="_blank" rel="noopener noreferrer">YouTube</a><a href="#" onclick="showPage('account')">My Account</a></div>
- </div>
- <hr style="margin:25px 0">
- <p class="muted">© <span id="year"></span> SholaVerse. All Rights Reserved.</p>
-</div></footer>
-
-<!-- MOBILE NAV -->
 <div class="bottom">
- <button onclick="showPage('home')"><span>🏠</span>Home</button>
- <button onclick="showPage('explore')"><span>🔍</span>Explore</button>
- <button onclick="showPage('books')"><span>📚</span>Books</button>
- <button onclick="showPage('courses')"><span>🎓</span>Courses</button>
- <button onclick="showPage('account')"><span>👤</span>Account</button>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('explore')">Explore</button>
+<button onclick="showPage('books')">Books</button>
+<button onclick="showPage('courses')">Courses</button>
+<button onclick="showPage('account')">Account</button>
 </div>
 
-<!-- AUTH MODAL -->
-<div class="modal" id="authModal"><div class="modalbox">
- <div class="modalhead"><h2>SholaVerse Account</h2><button class="close" onclick="closeAuth()">×</button></div>
- <div class="tabs"><button onclick="authTab('login')">Login</button><button onclick="authTab('register')">Register</button><button onclick="authTab('reset')">Forgot Password</button></div>
- <form id="loginForm"><label>Email</label><input name="email" type="email" required><label>Password</label><input name="password" type="password" required><button class="btn">Login</button></form>
- <form id="registerForm" class="hidden"><label>Full Name</label><input name="name" required><label>Email</label><input name="email" type="email" required><label>Password</label><input name="password" type="password" minlength="8" required><button class="btn">Create Account</button></form>
- <form id="resetForm" class="hidden"><label>Email</label><input name="email" type="email" required><button class="btn">Send Reset Link</button></form>
-</div></div>
-<div id="toast"></div>
+<footer>
+<p><strong>SholaVerse</strong> — Learn • Explore • Grow.</p>
+<p><a href="#" onclick="showPage('about')">About & Policies</a> · <a href="#" onclick="showPage('contact')">Contact</a> · <a href="https://www.youtube.com/@SHOLAVERSETV" target="_blank" rel="noopener">YouTube</a></p>
+<p class="small">© <span id="year"></span> SholaVerse. All rights reserved.</p>
+</footer>
 
 <script>
-/* SUPABASE CONNECTION — KEEP YOUR EXISTING PROJECT */
-const SUPABASE_URL="https://pnhamojoewrxhymnxfli.supabase.co";
-const SUPABASE_KEY="sb_publishable_gpI1OttRhJcLgbjxuG13yw_9X9W6s8G";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL = "https://pnhamojoewrxhymnxfli.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gpI1OttRhJcLgbjxuG13yw_9X9W6s8G";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let user=null;
-let permissions={admin:false,owner:false};
-let bookOverrides=loadBookOverrides();
+let currentUser = null;
+let isAdmin = false;
+let isOwner = false;
 
-const categories=[
- "AI","Technology","Web Development & Programming","Web3","Blockchain",
- "Cryptocurrency","DeFi","NFTs & Airdrops",
- "Digital Business & Entrepreneurship","Online Income & Affiliate Marketing"
+const categories = [
+["Artificial Intelligence","AI tools, machine learning, automation and AI research."],
+["Technology","Software, devices, innovation and technology news."],
+["Web Development & Programming","HTML, CSS, JavaScript, programming and development."],
+["Web3","Airdrops, DeFi, blockchain and decentralised technology."],
+["Blockchain","Networks, smart contracts and blockchain infrastructure."],
+["Cryptocurrency","Crypto education, wallets and market fundamentals."],
+["DeFi","Decentralised exchanges, staking, lending and liquidity."],
+["NFTs & Airdrops","Digital assets, airdrop research and reward campaigns."],
+["Digital Business & Entrepreneurship","Online businesses, startups and digital strategy."],
+["Online Income & Affiliate Marketing","Affiliate marketing, online opportunities and digital skills."]
 ];
-const categoryIcons=["🤖","💻","⌨️","🌐","⛓️","₿","🏦","🖼️","📊","💰"];
 
-function toast(message){
- const t=document.getElementById("toast");
- t.textContent=message;t.style.display="block";
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>t.style.display="none",3500);
+const web3Topics = [
+"Airdrop Research","Confirmed Airdrops","Potential Airdrops","Retroactive Airdrops",
+"Testnet Campaigns","Mainnet Campaigns","Airdrop Farming Guides","Eligibility & Claiming",
+"Wallet Setup & Security","DeFi","DEXs & Liquidity Pools","Staking & Yield Farming",
+"Lending & Borrowing","Stablecoins","Layer 1 & Layer 2","Smart Contracts",
+"NFTs","DAOs & Governance","Web3 Gaming","Tokenomics","On-chain Analytics",
+"Bridges & Interoperability","Crypto Research","Web3 News"
+];
+
+function esc(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function toggleMenu(){document.getElementById("nav").classList.toggle("open")}
+
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=document.getElementById(id);
- if(!page){toast("Page unavailable.");return}
- page.classList.add("active");
- document.getElementById("nav").classList.remove("open");
+ const target=document.getElementById(id);
+ if(target) target.classList.add("active");
+ if(id==="books") loadBooks();
+ if(id==="articles") loadArticles();
+ if(id==="courses") loadCourses();
+ if(id==="admin") loadAdmin();
+ if(id==="account") renderAccount();
  window.scrollTo({top:0,behavior:"smooth"});
- if(id==="account")renderAccount();
- if(id==="admin")renderAdmin();
- if(id==="owner")renderOwner();
- if(id==="articles")loadArticles();
- if(id==="books")renderBooks();
- if(id==="courses")renderCourses();
-}
-function openAuth(){document.getElementById("authModal").classList.add("show")}
-function closeAuth(){document.getElementById("authModal").classList.remove("show")}
-function authTab(type){
- ["loginForm","registerForm","resetForm"].forEach(id=>document.getElementById(id).classList.add("hidden"));
- document.getElementById(type+"Form").classList.remove("hidden");
 }
 
-/* AUTHENTICATION */
-document.getElementById("registerForm").onsubmit=async e=>{
- e.preventDefault();const f=new FormData(e.target);
- const {error}=await db.auth.signUp({
-  email:f.get("email"),password:f.get("password"),
-  options:{data:{full_name:f.get("name")}}
- });
- if(error)return toast(error.message);
- toast("Registration submitted. Check your email for verification.");e.target.reset();
-};
-document.getElementById("loginForm").onsubmit=async e=>{
- e.preventDefault();const f=new FormData(e.target);
- const {error}=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});
- if(error)return toast(error.message);
- closeAuth();await refreshSession();toast("Welcome back.");
-};
-document.getElementById("resetForm").onsubmit=async e=>{
- e.preventDefault();const f=new FormData(e.target);
- const {error}=await db.auth.resetPasswordForEmail(f.get("email"),{redirectTo:location.origin+location.pathname});
- if(error)return toast(error.message);
- toast("Password reset email requested.");
-};
+function renderCategories(){
+ document.getElementById("exploreGrid").innerHTML=categories.map((c,i)=>`
+ <div class="card"><span class="tag">Category ${i+1}</span><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p>
+ <button onclick="${c[0]==="Web3"?"showPage('web3')":"showPage('articles')"}">Explore</button></div>`).join("");
+ document.getElementById("web3Grid").innerHTML=web3Topics.map(t=>`
+ <div class="card"><span class="tag">Web3</span><h3>${esc(t)}</h3><p>Research, educational guides, tutorials and updates.</p></div>`).join("");
+}
+
+async function loadArticles(){
+ const box=document.getElementById("articlesList");
+ box.innerHTML="<p>Loading articles...</p>";
+ const {data,error}=await db.from("articles").select("id,title,slug,excerpt,category,created_at").eq("status","published").order("created_at",{ascending:false});
+ if(error){box.innerHTML="<p>Articles are temporarily unavailable.</p>";return;}
+ if(!data.length){box.innerHTML='<div class="card"><h3>Articles coming soon</h3><p>Our research and educational articles will appear here when published.</p></div>';return;}
+ box.innerHTML=data.map(a=>`<div class="card"><span class="tag">${esc(a.category||"Article")}</span><h3>${esc(a.title)}</h3><p>${esc(a.excerpt||"Read this SholaVerse article.")}</p><button onclick="readArticle('${esc(a.id)}')">Read Article</button></div>`).join("");
+}
+
+async function readArticle(id){
+ const {data,error}=await db.from("articles").select("title,content,category").eq("id",id).eq("status","published").single();
+ if(error||!data){alert("Article unavailable.");return;}
+ alert(data.title+"\n\n"+data.content);
+}
+
+async function loadBooks(){
+ const box=document.getElementById("booksList");
+ const search=(document.getElementById("bookSearch")?.value||"").trim();
+ box.innerHTML="<p>Loading books...</p>";
+ let query=db.from("books").select("id,title,description,category,price,currency,is_free").eq("status","published").order("created_at",{ascending:false});
+ if(search) query=query.ilike("title","%"+search+"%");
+ const {data,error}=await query;
+ if(error){box.innerHTML="<p>Books are temporarily unavailable.</p>";return;}
+ if(!data.length){box.innerHTML='<div class="card"><h3>Books coming soon</h3><p>Our published digital books will appear here.</p></div>';return;}
+ box.innerHTML=data.map(b=>`<div class="card"><span class="tag">${esc(b.category||"Digital Book")}</span><h3>${esc(b.title)}</h3><p>${esc(b.description||"SholaVerse digital publication.")}</p><p>${b.is_free?"Free":esc(b.currency)+" "+Number(b.price).toLocaleString()}</p><button onclick="bookAction('${esc(b.id)}')">${b.is_free?"Request Free Download":"Coming Soon"}</button></div>`).join("");
+}
+
+async function bookAction(id){
+ if(!currentUser){showPage("account");alert("Please log in first.");return;}
+ const {data,error}=await db.from("books").select("id,title,is_free").eq("id",id).single();
+ if(error||!data){alert("Book unavailable.");return;}
+ if(!data.is_free){alert("Secure checkout is not yet activated. Please check back later.");return;}
+ alert("Free download access will be enabled when secure file storage and download permissions are configured.");
+}
+
+async function loadCourses(){
+ const box=document.getElementById("coursesList");
+ const {data,error}=await db.from("courses").select("title,description,category,price,currency").eq("status","published");
+ if(error){box.innerHTML="<p>Courses temporarily unavailable.</p>";return;}
+ box.innerHTML=data.length?data.map(c=>`<div class="card"><span class="tag">${esc(c.category||"Course")}</span><h3>${esc(c.title)}</h3><p>${esc(c.description)}</p><p>${esc(c.currency)} ${Number(c.price).toLocaleString()}</p><p class="status">Enrolment coming soon</p></div>`).join(""):'<div class="card"><h3>Courses coming soon</h3><p>Our online courses will be published here.</p></div>';
+}
+
+async function checkPermissions(){
+ isAdmin=false;isOwner=false;
+ if(!currentUser)return;
+ const [a,o]=await Promise.all([
+  db.rpc("is_sholaverse_admin"),
+  db.rpc("is_sholaverse_owner")
+ ]);
+ isAdmin=!a.error&&a.data===true;
+ isOwner=!o.error&&o.data===true;
+}
 
 async function refreshSession(){
- const {data,error}=await db.auth.getUser();
- if(error){user=null;permissions={admin:false,owner:false};renderAccount();return}
- user=data.user||null;permissions={admin:false,owner:false};
- if(user){
-  const [a,o]=await Promise.all([
-   db.rpc("is_sholaverse_admin"),
-   db.rpc("is_sholaverse_owner")
-  ]);
-  permissions.admin=!a.error&&a.data===true;
-  permissions.owner=!o.error&&o.data===true;
- }
+ const {data}=await db.auth.getSession();
+ currentUser=data.session?.user||null;
+ await checkPermissions();
  renderAccount();
 }
-async function logout(){
- const {error}=await db.auth.signOut();
- if(error)return toast(error.message);
- user=null;permissions={admin:false,owner:false};
- renderAccount();showPage("home");toast("Logged out.");
-}
 
-/* CUSTOMER ACCOUNT */
 function renderAccount(){
- const box=document.getElementById("customerAccount");
- if(!user){
-  box.innerHTML='<p>Sign in or create an account to access your personal dashboard.</p><br><button class="btn" onclick="openAuth()">Login / Register</button>';
-  return;
+ const auth=document.getElementById("authArea");
+ const user=document.getElementById("userArea");
+ if(!auth||!user)return;
+ auth.classList.toggle("hidden",!!currentUser);
+ user.classList.toggle("hidden",!currentUser);
+ if(currentUser){
+  document.getElementById("userName").textContent="Welcome to SholaVerse";
+  document.getElementById("userEmail").textContent=currentUser.email||"";
+  document.getElementById("adminButton").classList.toggle("hidden",!isAdmin);
+  document.getElementById("ownerButton").classList.toggle("hidden",!isOwner);
+  loadUserRecords();
  }
- box.innerHTML=`
- <h2>Welcome, ${safe(user.user_metadata?.full_name||"Member")}</h2>
- <p class="muted">${safe(user.email)}</p>
- <div class="grid" style="margin-top:20px">
-  <div class="card"><h3>My Profile</h3><p>Manage your personal account.</p></div>
-  <div class="card"><h3>My Orders</h3><p>Order history appears when checkout is connected.</p></div>
-  <div class="card"><h3>My Books</h3><p>Access purchased digital books when available.</p></div>
-  <div class="card"><h3>My Courses</h3><p>Continue learning when courses are published.</p></div>
-  <div class="card"><h3>Wishlist</h3><p>Wishlist features are being prepared.</p></div>
-  <div class="card"><h3>Settings</h3><p>Account settings.</p></div>
- </div>
- <div class="tabs">
-  ${permissions.admin?'<button onclick="showPage(\\'admin\\')">Private Admin</button>':''}
-  ${permissions.owner?'<button onclick="showPage(\\'owner\\')">Private Owner</button>':''}
-  <button onclick="logout()">Logout</button>
- </div>`;
 }
 
-/* ADMIN DASHBOARD */
-function renderAdmin(){
- const box=document.getElementById("adminPanel");
- if(!user||!permissions.admin){
-  box.innerHTML="<h3>Access Restricted</h3><p>This private administration area requires authorized administrator access.</p>";return;
- }
- box.innerHTML=`
- <h3>SHOLAVERSE the admin</h3>
- <p class="muted">Private content and request management.</p>
- <div class="tabs">
-  <button onclick="adminSection('articles')">Articles</button>
-  <button onclick="adminSection('books')">Books</button>
-  <button onclick="adminSection('courses')">Courses</button>
-  <button onclick="adminSection('requests')">Requests</button>
-  <button onclick="adminSection('affiliate')">Affiliate Products</button>
-  <button onclick="adminSection('overview')">Overview</button>
- </div>
- <div id="adminWork"><p>Select a management area.</p></div>`;
-}
-function adminSection(type){
- if(!user||!permissions.admin)return toast("Admin access required.");
- const box=document.getElementById("adminWork");
- if(type==="articles"){
-  box.innerHTML=`
-   <h3>Publish Article</h3>
-   <form id="articleForm">
-    <label>Title</label><input name="title" required>
-    <label>Slug</label><input name="slug">
-    <label>Excerpt</label><textarea name="excerpt"></textarea>
-    <label>Full Article</label><textarea name="content" required></textarea>
-    <label>Category</label><select name="category">${categories.map(c=>`<option>${safe(c)}</option>`).join("")}</select>
-    <label>Status</label><select name="status"><option value="draft">Draft</option><option value="published">Published</option></select>
-    <button class="btn">Save Article</button>
-   </form>`;
-  document.getElementById("articleForm").onsubmit=saveArticle;
- }
- else if(type==="books"){renderBookManager()}
- else if(type==="courses"){
-  box.innerHTML='<h3>Course Management</h3><p>Course catalogue previews are currently generated by the website. Course publishing, lesson uploads and enrolment require a connected course database and payment system.</p><p class="notice">Do not advertise preview entries as completed courses.</p>';
- }
- else if(type==="requests"){
-  box.innerHTML='<h3>Business Requests</h3><p>Advertising, service and contact enquiries are submitted to the existing <code>contact_messages</code> table. Review them through your authorized Supabase dashboard.</p>';
- }
- else if(type==="affiliate"){
-  box.innerHTML='<h3>Affiliate Product Management</h3><p>Add approved partner tracking links only after the partner approves your account. Jumia category browsing links are not automatically commission links.</p><p>JForce share link: <a href="https://jforce.jumia.com.ng/s/5TMw2b3" target="_blank" rel="noopener noreferrer">Open your JForce link</a></p>';
- }
- else{
-  box.innerHTML='<h3>Admin Overview</h3><div class="grid"><div class="card"><h3>Book catalogue</h3><p>'+getAllBooks().length+' catalogue entries</p></div><div class="card"><h3>Categories</h3><p>'+categories.length+' subject areas</p></div><div class="card"><h3>Articles</h3><p>Published articles are loaded from Supabase.</p></div><div class="card"><h3>Business enquiries</h3><p>Stored in contact_messages.</p></div></div>';
- }
-}
-async function saveArticle(e){
- e.preventDefault();if(!permissions.admin)return toast("Admin access required.");
- const f=new FormData(e.target),title=f.get("title");
- const {error}=await db.from("articles").insert({
-  title,slug:f.get("slug")||title.toLowerCase().replace(/[^a-z0-9]+/g,"-"),
-  excerpt:f.get("excerpt"),content:f.get("content"),
-  category:f.get("category"),status:f.get("status")
- });
- if(error)return toast("Could not save article: "+error.message);
- toast("Article saved.");e.target.reset();loadArticles();
+async function loadUserRecords(){
+ if(!currentUser)return;
+ const [orders,downloads]=await Promise.all([
+  db.from("sholaverse_orders").select("item_title,amount,currency,payment_status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
+  db.from("sholaverse_downloads").select("book_id,downloaded_at").eq("user_id",currentUser.id)
+ ]);
+ document.getElementById("myOrders").innerHTML=orders.error?"Unavailable":(orders.data||[]).map(o=>`<p>${esc(o.item_title||"Order")} — ${esc(o.currency)} ${esc(o.amount)} — ${esc(o.payment_status)}</p>`).join("")||"No orders yet.";
+ document.getElementById("myDownloads").innerHTML=downloads.error?"Unavailable":(downloads.data||[]).map(d=>`<p>${esc(d.book_id)}</p>`).join("")||"No downloads yet.";
 }
 
-/* NUMBER 4 — BOOK MANAGEMENT TESTING
-   This first-stage manager saves changes in this browser only.
-   It does not claim to publish books to every visitor or store files in Supabase.
-*/
-function loadBookOverrides(){
- try{return JSON.parse(localStorage.getItem("sholaverse_book_overrides")||"[]")}
- catch(e){return []}
-}
-function saveBookOverrides(){
- localStorage.setItem("sholaverse_book_overrides",JSON.stringify(bookOverrides));
-}
-function getAllBooks(){
- const base=books.map(b=>({...b}));
- bookOverrides.forEach(change=>{
-  const index=base.findIndex(b=>b.id===change.id);
-  if(change.deleted){if(index>=0)base.splice(index,1)}
-  else if(index>=0)base[index]={...base[index],...change};
-  else base.push(change);
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const {error}=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});
+ document.getElementById("authMessage").textContent=error?error.message:"Login successful.";
+ await refreshSession();
+});
+
+document.getElementById("registerForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const {data,error}=await db.auth.signUp({
+  email:f.get("email"),password:f.get("password"),
+  options:{data:{full_name:f.get("full_name")},emailRedirectTo:location.origin}
  });
- return base;
+ document.getElementById("authMessage").textContent=error?error.message:"Account created. Check your email for verification if requested.";
+ if(data.user&&!data.session) e.target.reset();
+ await refreshSession();
+});
+
+document.getElementById("resetForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const {error}=await db.auth.resetPasswordForEmail(f.get("email"),{redirectTo:location.origin});
+ document.getElementById("authMessage").textContent=error?error.message:"Password reset email requested.";
+});
+
+async function logout(){
+ await db.auth.signOut();currentUser=null;isAdmin=false;isOwner=false;renderAccount();showPage("home");
 }
-function renderBookManager(){
- if(!permissions.admin)return toast("Admin access required.");
- const box=document.getElementById("adminWork");
- const all=getAllBooks();
- box.innerHTML=`
-  <h3>Book Management — Testing Area</h3>
-  <p class="muted">Create, edit, preview and remove catalogue listings. This test version saves changes in this browser only. A shared Supabase book database and file storage connection is still required for live publishing.</p>
-  <div class="panel" style="margin:15px 0">
-   <h3 id="bookEditorTitle">Add a Book Listing</h3>
-   <form id="bookManagerForm">
-    <input type="hidden" name="id">
-    <label>Book Title</label><input name="title" required>
-    <label>Category</label><select name="category">${categories.map(c=>`<option>${safe(c)}</option>`).join("")}</select>
-    <label>Short Description</label><textarea name="description" required></textarea>
-    <label>Price in NGN</label><input name="price" type="number" min="0" value="0" required>
-    <label>Listing Status</label><select name="status"><option value="draft">Draft</option><option value="published">Published</option></select>
-    <button class="btn">Save Book Listing</button>
-    <button type="button" class="btn alt" onclick="resetBookEditor()">Clear Form</button>
-   </form>
-  </div>
-  <h3>Catalogue (${all.length})</h3>
-  <div class="toolbar"><input id="adminBookSearch" placeholder="Find a book..." oninput="filterAdminBooks()"></div>
-  <div class="grid" id="adminBookList"></div>`;
- document.getElementById("bookManagerForm").onsubmit=saveManagedBook;
- renderAdminBookList(all);
+
+async function submitDatabaseForm(form,table,messageId,fields){
+ const f=new FormData(form),row={};
+ fields.forEach(k=>row[k]=f.get(k));
+ const {error}=await db.from(table).insert(row);
+ document.getElementById(messageId).textContent=error?error.message:"Submitted successfully.";
+ if(!error)form.reset();
 }
-function renderAdminBookList(list){
- const target=document.getElementById("adminBookList");if(!target)return;
- target.innerHTML=list.slice(0,100).map(b=>`
-  <div class="card">
-   <div class="tag">${safe(b.category||"Uncategorised")}</div>
-   <h3>${safe(b.title)}</h3>
-   <p>${safe(b.description||"Catalogue preview listing")}</p>
-   <p class="price">${b.price===0?"FREE":"₦"+Number(b.price||0).toLocaleString()}</p>
-   <span class="status">${safe(b.status||"preview")}</span>
-   <div class="actions" style="margin-top:12px">
-    <button class="btn small" onclick="editManagedBook(${Number(b.id)})">Edit</button>
-    <button class="btn small danger" onclick="deleteManagedBook(${Number(b.id)})">Delete</button>
-   </div>
-  </div>`).join("")||"<div class='card'>No book listings found.</div>";
-}
-function filterAdminBooks(){
- const q=(document.getElementById("adminBookSearch")?.value||"").toLowerCase();
- renderAdminBookList(getAllBooks().filter(b=>(b.title+" "+b.category).toLowerCase().includes(q)));
-}
-function saveManagedBook(e){
- e.preventDefault();if(!permissions.admin)return toast("Admin access required.");
- const f=new FormData(e.target),id=f.get("id")?Number(f.get("id")):Date.now();
- const item={
-  id,title:f.get("title"),category:f.get("category"),
-  description:f.get("description"),price:Number(f.get("price")),
-  free:Number(f.get("price"))===0,status:f.get("status"),custom:true
+
+document.getElementById("contactForm").addEventListener("submit",e=>{
+ e.preventDefault();submitDatabaseForm(e.target,"contact_messages","contactMessage",["name","email","subject","message"]);
+});
+
+document.getElementById("serviceForm").addEventListener("submit",e=>{
+ e.preventDefault();submitDatabaseForm(e.target,"contact_messages","serviceMessage",["name","email","subject","message"]);
+});
+
+document.getElementById("adForm").addEventListener("submit",async e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const budget=f.get("budget");
+ const row={
+  business_name:f.get("business_name"),
+  contact_name:f.get("contact_name"),
+  email:f.get("email"),
+  website:f.get("website"),
+  package:f.get("package"),
+  budget:budget?Number(budget):null,
+  details:f.get("details")
  };
- bookOverrides=bookOverrides.filter(x=>x.id!==id);
- bookOverrides.push(item);saveBookOverrides();
- toast("Book listing saved in this browser's testing catalogue.");
- renderBookManager();renderBooks();
-}
-function editManagedBook(id){
- const b=getAllBooks().find(x=>x.id===id);if(!b)return;
- const form=document.getElementById("bookManagerForm");
- form.elements.id.value=b.id;form.elements.title.value=b.title;
- form.elements.category.value=b.category;form.elements.description.value=b.description||"";
- form.elements.price.value=b.price||0;form.elements.status.value=b.status||"draft";
- document.getElementById("bookEditorTitle").textContent="Edit Book Listing";
- window.scrollTo({top:document.getElementById("bookEditorTitle").getBoundingClientRect().top+scrollY-100,behavior:"smooth"});
-}
-function resetBookEditor(){
- const form=document.getElementById("bookManagerForm");if(form)form.reset();
- if(form)form.elements.id.value="";
- const title=document.getElementById("bookEditorTitle");if(title)title.textContent="Add a Book Listing";
-}
-function deleteManagedBook(id){
- if(!permissions.admin||!confirm("Delete this catalogue listing from the testing catalogue?"))return;
- bookOverrides=bookOverrides.filter(x=>x.id!==id);
- bookOverrides.push({id,deleted:true});
- saveBookOverrides();toast("Listing removed from this browser's testing catalogue.");
- renderBookManager();renderBooks();
-}
-
-/* PRIVATE OWNER */
-function renderOwner(){
- const box=document.getElementById("ownerPanel");
- if(!user||!permissions.owner){
-  box.innerHTML="<h3>Access Restricted</h3><p>This private control centre is only available to the authorized SholaVerse owner.</p>";return;
- }
- box.innerHTML=`
-  <h3>SHOLAVERSE — OWNER CONTROL CENTRE</h3>
-  <p>Owner authorization confirmed.</p>
-  <div class="grid" style="margin-top:20px">
-   <div class="card"><h3>Platform Overview</h3><p>Monitor platform operations.</p></div>
-   <div class="card"><h3>User Management</h3><p>Manage accounts through authorized tools.</p></div>
-   <div class="card"><h3>Admin Management</h3><p>Manage administrator access.</p></div>
-   <div class="card"><h3>Books & Courses</h3><p>Oversee the digital learning marketplace.</p></div>
-   <div class="card"><h3>Advertising</h3><p>Review business campaign requests.</p></div>
-   <div class="card"><h3>Affiliate Partnerships</h3><p>Manage approved affiliate products and tracked links.</p></div>
-   <div class="card"><h3>Revenue</h3><p>Revenue reporting requires payment integrations.</p></div>
-   <div class="card"><h3>Monetisation</h3><p>Manage advertising and affiliate setup.</p></div>
-  </div>
-  <div class="tabs"><button onclick="showPage('admin')">Switch to Admin Mode</button><button onclick="logout()">Logout</button></div>
-  <p class="notice">Owner controls are protected by Supabase authorization functions. Never expose service-role or payment secrets in frontend code.</p>`;
-}
-
-/* CATEGORIES */
-function renderCategories(){
- document.getElementById("categoryGrid").innerHTML=categories.map((c,i)=>`
-  <div class="card"><div class="icon">${categoryIcons[i]}</div><h3>${safe(c)}</h3>
-  <p>Discover resources, books, courses and articles.</p>
-  <button class="btn small" onclick="filterSubject(${i})">Explore</button></div>`).join("");
- ["bookCategory","courseCategory"].forEach(id=>{
-  const s=document.getElementById(id);
-  categories.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;s.appendChild(o)});
- });
-}
-function filterSubject(index){
- document.getElementById("bookCategory").value=categories[index];
- showPage("books");renderBooks();
-}
-
-/* BOOK CATALOGUE */
-const bookTopics=[
- ["AI Foundations","Machine Learning","AI Automation","Prompt Engineering","Generative AI"],
- ["Computer Systems","Cloud Computing","Cybersecurity","Data Science","Emerging Technology"],
- ["HTML and CSS","JavaScript","Python Programming","Web Applications","Software Engineering"],
- ["Decentralized Applications","Smart Contracts","Web3 Development","Crypto Wallets","Digital Identity"],
- ["Blockchain Basics","Distributed Ledgers","Consensus Systems","Blockchain Security","Enterprise Blockchain"],
- ["Crypto Fundamentals","Digital Wallets","Crypto Research","Tokenomics","Crypto Security"],
- ["Decentralized Exchanges","Liquidity Pools","Yield Fundamentals","DeFi Security","Lending Protocols"],
- ["NFT Fundamentals","Digital Collectibles","NFT Creation","Airdrop Safety","Digital Ownership"],
- ["Business Planning","Digital Products","Brand Building","Online Business","Entrepreneurship"],
- ["Affiliate Marketing","Content Creation","Freelancing","Digital Marketing","Online Business Skills"]
-];
-const bookLevels=["Beginner's Guide","Practical Handbook","Complete Guide","Advanced Strategies","Professional Workbook"];
-const bookPrices=[2500,3500,5000,7500,10000,15000];
-const books=[];
-categories.forEach((category,ci)=>{
- for(let i=0;i<50;i++){
-  const topic=bookTopics[ci][i%5],level=bookLevels[Math.floor(i/10)%5];
-  const tier=i<10?0:Math.min(5,Math.floor((i-10)/7));
-  books.push({id:ci*50+i+1,category,title:topic+" — "+level+" "+(i+1),free:i<10,price:i<10?0:bookPrices[tier],status:"preview",description:"Catalogue preview. Manuscript preparation is pending."});
- }
+ const {error}=await db.from("sholaverse_ad_requests").insert(row);
+ document.getElementById("adMessage").textContent=error?error.message:"Advertising request received. We will review it. No payment has been taken.";
+ if(!error)e.target.reset();
 });
-const regionalPrices={
- NGN:{symbol:"₦",values:[2500,3500,5000,7500,10000,15000]},
- USD:{symbol:"$",values:[2.99,3.99,5.99,8.99,11.99,17.99]},
- GBP:{symbol:"£",values:[2.49,3.49,4.99,7.49,9.99,14.99]},
- EUR:{symbol:"€",values:[2.99,3.99,5.99,8.99,11.99,17.99]},
- CAD:{symbol:"C$",values:[3.99,4.99,7.99,11.99,15.99,22.99]},
- AUD:{symbol:"A$",values:[4.49,5.49,8.99,12.99,16.99,24.99]},
- GHS:{symbol:"GH₵",values:[35,50,70,105,140,210]},
- ZAR:{symbol:"R",values:[49,69,99,149,199,299]},
- KES:{symbol:"KSh",values:[399,549,799,1199,1599,2399]},
- INR:{symbol:"₹",values:[249,349,499,749,999,1499]}
-};
-function bookPrice(price){
- const currency=document.getElementById("currency").value;
- const tier=bookPrices.indexOf(price),regional=regionalPrices[currency];
- return regional.symbol+Number(regional.values[Math.max(0,tier)]).toLocaleString();
-}
-function renderBooks(){
- const q=(document.getElementById("bookSearch").value||"").toLowerCase();
- const c=document.getElementById("bookCategory").value,t=document.getElementById("bookType").value;
- const list=getAllBooks().filter(b=>(c==="All"||b.category===c)&&(t==="All"||(t==="Free"?b.free:!b.free))&&(b.title+" "+b.category).toLowerCase().includes(q));
- document.getElementById("bookGrid").innerHTML=list.map(b=>`
-  <div class="card product">
-   <div class="cover"><small>SHOLAVERSE LIBRARY</small><strong>${safe(b.title)}</strong><small>${safe(b.category.toUpperCase())}</small></div>
-   <div class="tag">${safe(b.category)}</div><h3>${safe(b.title)}</h3>
-   <p>${safe(b.description||"Book listing preview")} · <span class="status">Coming soon</span></p>
-   <div class="price">${b.free?"FREE":bookPrice(b.price)}</div>
-   <button class="btn small" onclick="bookAction(${Number(b.id)})">View Details</button>
-  </div>`).join("")||"<div class='card'>No matching books found.</div>";
-}
-function bookAction(id){
- const b=getAllBooks().find(x=>x.id===id);
- if(!b)return toast("Book not found.");
- toast("This is a catalogue preview. The full manuscript and secure checkout are not yet available.");
+
+document.getElementById("articleForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!isAdmin){alert("Admin permission required.");return;}
+ const f=new FormData(e.target);
+ const title=f.get("title");
+ const row={title,slug:f.get("slug")||title.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-"),category:f.get("category"),excerpt:f.get("excerpt"),content:f.get("content"),status:f.get("status"),author_id:currentUser.id};
+ const {error}=await db.from("articles").insert(row);
+ alert(error?error.message:"Article saved.");
+ if(!error){e.target.reset();loadAdmin();}
+});
+
+document.getElementById("bookForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!isAdmin){alert("Admin permission required.");return;}
+ const f=new FormData(e.target);
+ const row={title:f.get("title"),description:f.get("description"),category:f.get("category"),price:Number(f.get("price")||0),currency:f.get("currency"),is_free:f.get("is_free")==="true",status:f.get("status")};
+ const {error}=await db.from("books").insert(row);
+ alert(error?error.message:"Book saved.");
+ if(!error){e.target.reset();loadBooks();loadAdmin();}
+});
+
+async function loadAdmin(){
+ if(!currentUser||!isAdmin){showPage("home");alert("Private administrator access only.");return;}
+ const [articles,books,ads,messages]=await Promise.all([
+  db.from("articles").select("id,title,status").order("created_at",{ascending:false}),
+  db.from("books").select("id,title,status").order("created_at",{ascending:false}),
+  db.from("sholaverse_ad_requests").select("id,business_name,email,package,payment_status,campaign_status").order("created_at",{ascending:false}),
+  db.from("contact_messages").select("name,email,subject,message").order("created_at",{ascending:false})
+ ]);
+ document.getElementById("adminArticles").innerHTML=(articles.data||[]).map(x=>`<p>${esc(x.title)} — ${esc(x.status)} <button class="secondary" onclick="deleteRecord('articles','${esc(x.id)}')">Delete</button></p>`).join("")||"No articles.";
+ document.getElementById("adminBooks").innerHTML=(books.data||[]).map(x=>`<p>${esc(x.title)} — ${esc(x.status)} <button class="secondary" onclick="deleteRecord('books','${esc(x.id)}')">Delete</button></p>`).join("")||"No books.";
+ document.getElementById("adminAds").innerHTML=(ads.data||[]).map(x=>`<p>${esc(x.business_name)} — ${esc(x.package)} — ${esc(x.payment_status)} / ${esc(x.campaign_status)}</p>`).join("")||"No advertising requests.";
+ document.getElementById("adminMessages").innerHTML=(messages.data||[]).map(x=>`<p>${esc(x.name)} (${esc(x.email)}): ${esc(x.subject)} — ${esc(x.message)}</p>`).join("")||"No messages.";
 }
 
-/* COURSES */
-const courses=[];
-categories.forEach((c,i)=>{for(let n=1;n<=5;n++)courses.push({id:i*5+n,category:c,title:c+" — Learning Programme "+n,level:n<3?"Beginner":n<5?"Intermediate":"Advanced"})});
-function renderCourses(){
- const q=(document.getElementById("courseSearch").value||"").toLowerCase(),c=document.getElementById("courseCategory").value;
- const list=courses.filter(x=>(c==="All"||x.category===c)&&(x.title+" "+x.category).toLowerCase().includes(q));
- document.getElementById("courseGrid").innerHTML=list.map(x=>`
-  <div class="card product"><div class="cover" style="background:linear-gradient(145deg,#174a54,#314f91)"><small>SHOLAVERSE ACADEMY</small><strong>${safe(x.title)}</strong><small>LEARN • PRACTISE • GROW</small></div>
-  <div class="tag">${safe(x.category)}</div><h3>${safe(x.title)}</h3><p>${safe(x.level)} level · Coming soon</p>
-  <button class="btn small" onclick="courseAction(${x.id})">Course Details</button></div>`).join("")||"<div class='card'>No courses found.</div>";
-}
-function courseAction(){toast("Course preview selected. Lessons and enrolment are not yet open.")}
-
-/* ARTICLES */
-async function loadArticles(){
- const grid=document.getElementById("articleGrid");
- const {data,error}=await db.from("articles").select("*").eq("status","published").order("created_at",{ascending:false}).limit(20);
- if(error){grid.innerHTML="<div class='card'>Articles will appear here after the database query is confirmed.</div>";return}
- if(!data?.length){grid.innerHTML="<div class='card'>New SholaVerse articles are coming soon.</div>";return}
- grid.innerHTML=data.map(a=>`
-  <div class="card"><div class="tag">${safe(a.category||"SholaVerse")}</div><h3>${safe(a.title)}</h3><p>${safe(a.excerpt||"Read the latest from SholaVerse.")}</p></div>`).join("");
+async function deleteRecord(table,id){
+ if(!isAdmin||!confirm("Delete this record?"))return;
+ const {error}=await db.from(table).delete().eq("id",id);
+ if(error)alert(error.message);else loadAdmin();
 }
 
-/* CONTACT AND ENQUIRIES */
-async function sendMessage(payload){
- const {error}=await db.from("contact_messages").insert(payload);
- if(error)throw error;
-}
-document.getElementById("contactForm").onsubmit=async e=>{
- e.preventDefault();const f=new FormData(e.target);
- try{await sendMessage({name:f.get("name"),email:f.get("email"),subject:f.get("subject"),message:f.get("message")});toast("Message submitted.");e.target.reset()}
- catch(err){toast("Message error: "+err.message)}
-};
-document.getElementById("advertForm").onsubmit=async e=>{
- e.preventDefault();const f=new FormData(e.target);
- const message=["Business: "+f.get("business"),"Contact: "+f.get("person"),"Website: "+f.get("website"),"Service: "+f.get("service"),"Package: "+f.get("package"),"Budget: "+f.get("budget"),"Details: "+f.get("details")].join("\n");
- try{await sendMessage({name:f.get("person"),email:f.get("email"),subject:"Advertising request - "+f.get("business"),message});toast("Advertising request submitted.");e.target.reset()}
- catch(err){toast("Advertising request error: "+err.message)}
-};
-document.getElementById("serviceForm").onsubmit=async e=>{
- e.preventDefault();const f=new FormData(e.target);
- try{await sendMessage({name:f.get("name"),email:f.get("email"),subject:"Service enquiry - "+f.get("service"),message:f.get("details")});toast("Service enquiry submitted.");e.target.reset()}
- catch(err){toast("Enquiry error: "+err.message)}
-};
+db.auth.onAuthStateChange((_event,session)=>{
+ currentUser=session?.user||null;
+ setTimeout(async()=>{await checkPermissions();renderAccount();},0);
+});
 
-/* STARTUP */
+renderCategories();
 document.getElementById("year").textContent=new Date().getFullYear();
-renderCategories();renderBooks();renderCourses();loadArticles();refreshSession();
-db.auth.onAuthStateChange((event,session)=>{
- user=session?.user||null;
- if(event==="SIGNED_OUT"){permissions={admin:false,owner:false};renderAccount();return}
- setTimeout(()=>refreshSession(),300);
-});
+refreshSession();
 </script>
 </body>
 </html>
