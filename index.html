@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1220">
 
-<title>SholaVerse | Learn • Explore • Grow</title>
-
-<meta name="description" content="Explore AI, technology, Web3, blockchain, crypto, digital business and online opportunities with SholaVerse.">
+<title>SholaVerse | Explore Beyond Boundaries</title>
+<meta name="description" content="Explore AI, technology, Web3, blockchain, crypto, DeFi, NFTs, digital business, affiliate marketing and global opportunities with SholaVerse.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="SholaVerse | Explore Beyond Boundaries">
+<meta property="og:description" content="AI, Technology, Web3, Digital Business and Global Opportunities.">
+<meta property="og:type" content="website">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -21,215 +24,114 @@
 --line:#293951;
 --danger:#793542;
 }
-
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
-margin:0;
-background:var(--bg);
-color:var(--text);
-font:16px/1.6 system-ui,sans-serif;
+margin:0;background:var(--bg);color:var(--text);
+font:16px/1.6 system-ui,sans-serif
 }
-
 button,input,textarea,select{font:inherit}
-
 button{
-cursor:pointer;
-border:0;
-border-radius:9px;
-padding:11px 16px;
-background:var(--accent);
-color:#082018;
-font-weight:bold;
+cursor:pointer;border:0;border-radius:9px;padding:11px 16px;
+background:var(--accent);color:#082018;font-weight:bold
 }
-
 button:disabled{opacity:.5;cursor:not-allowed}
-
 .secondary{background:#263852;color:white}
 .danger{background:var(--danger);color:white}
-
+a{color:var(--accent)}
 .wrap{max-width:1200px;margin:auto;padding:18px}
-
 header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-border-bottom:1px solid var(--line);
-padding:15px 0;
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:15px 0
 }
-
 .brand{font-size:27px;font-weight:900}
 .brand span{color:var(--accent)}
-
-nav,.actions,.tabs{
-display:flex;
-gap:9px;
-flex-wrap:wrap;
-}
-
-.hero{padding:75px 0 45px}
-
-.hero h1{
-font-size:clamp(36px,7vw,68px);
-line-height:1.08;
-margin:17px 0;
-}
-
+nav,.actions,.tabs{display:flex;gap:9px;flex-wrap:wrap}
+.hero{padding:70px 0 45px}
+.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.08;margin:17px 0}
 .hero p,.muted{color:var(--muted)}
-
 .tag{
-color:var(--accent);
-background:#20374a;
-border-radius:30px;
-padding:5px 12px;
-font-size:13px;
-display:inline-block;
+color:var(--accent);background:#20374a;border-radius:30px;
+padding:5px 12px;font-size:13px;display:inline-block
 }
-
 .section{padding:30px 0}
-
 .grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:16px;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px
 }
-
 .card,.panel{
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:15px;
-padding:18px;
+background:var(--panel);border:1px solid var(--line);
+border-radius:15px;padding:18px
 }
-
 .card h3{margin-top:5px}
-
-input,textarea,select{
-width:100%;
-padding:12px;
-background:#0d1727;
-color:white;
-border:1px solid var(--line);
-border-radius:9px;
+.category-card{
+min-height:150px;display:flex;flex-direction:column;justify-content:space-between
 }
-
+input,textarea,select{
+width:100%;padding:12px;background:#0d1727;color:white;
+border:1px solid var(--line);border-radius:9px
+}
 textarea{min-height:120px}
-
 .field{margin:12px 0}
 .field label{display:block;margin-bottom:5px}
-
 .hidden{display:none!important}
-
 .sectionhead{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;flex-wrap:wrap
 }
-
 .notice{
-padding:12px;
-border-radius:9px;
-margin:12px 0;
-background:#20374a;
-overflow-wrap:anywhere;
+padding:12px;border-radius:9px;margin:12px 0;
+background:#20374a;overflow-wrap:anywhere
 }
-
 .error{background:#512b36}
 .success{background:#173e35}
-
 .modal{
-position:fixed;
-inset:0;
-background:#000c;
-display:grid;
-place-items:center;
-padding:15px;
-z-index:100;
+position:fixed;inset:0;background:#000c;display:grid;
+place-items:center;padding:15px;z-index:100
 }
-
 .modalbox{
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:16px;
-padding:20px;
-width:min(550px,100%);
-max-height:92vh;
-overflow:auto;
+background:var(--panel);border:1px solid var(--line);
+border-radius:16px;padding:20px;width:min(550px,100%);
+max-height:92vh;overflow:auto
 }
-
 .password-wrap{position:relative}
 .password-wrap input{padding-right:60px}
-
 .eye{
-position:absolute;
-right:7px;
-top:50%;
-transform:translateY(-50%);
-background:#263852;
-color:white;
-padding:7px 10px;
+position:absolute;right:7px;top:50%;transform:translateY(-50%);
+background:#263852;color:white;padding:7px 10px
 }
-
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .row>*{flex:1;min-width:180px}
-
-.cover{
-width:100%;
-height:180px;
-object-fit:cover;
-border-radius:10px;
+.cover{width:100%;height:180px;object-fit:cover;border-radius:10px}
+.divider{border:0;border-top:1px solid var(--line);margin:25px 0}
+.ad-slot{
+border:1px dashed #52647d;border-radius:12px;
+padding:20px;text-align:center;color:var(--muted);margin:20px 0
 }
-
-.category-card{
-min-height:140px;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-}
-
-.category-card h3{margin-bottom:4px}
-
-.divider{
-border:0;
-border-top:1px solid var(--line);
-margin:25px 0;
-}
-
 footer{
-border-top:1px solid var(--line);
-margin-top:40px;
-padding:25px 0;
-color:var(--muted);
+border-top:1px solid var(--line);margin-top:40px;
+padding:25px 0;color:var(--muted)
 }
-
-a{color:var(--accent)}
-
+footer a{margin-right:12px}
 @media(max-width:600px){
-.wrap{padding:13px}
-.hero{padding:40px 0}
+.wrap{padding:13px}.hero{padding:40px 0}
 nav button{padding:9px 11px;font-size:13px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="wrap">
 
 <header>
 <div class="brand">Shola<span>Verse</span></div>
-
 <nav>
 <button class="secondary" onclick="go('categories')">Explore</button>
 <button class="secondary" onclick="go('articles')">Articles</button>
 <button class="secondary" onclick="go('books')">Books</button>
+<button class="secondary" onclick="go('advertise')">Advertise</button>
+<button class="secondary" onclick="go('services')">Services</button>
 <button class="secondary" onclick="openAuth()">Account</button>
-<button id="dashboardNav" class="hidden" onclick="showDashboard()">My Dashboard</button>
+<button id="dashboardNav" class="hidden" onclick="showDashboard()">Dashboard</button>
 <button id="adminNav" class="hidden" onclick="showAdmin()">Admin</button>
 <button id="ownerNav" class="hidden" onclick="showOwner()">Owner</button>
 </nav>
@@ -237,333 +139,339 @@ nav button{padding:9px 11px;font-size:13px}
 
 <main>
 
-<!-- HERO -->
-
 <section class="hero">
-<span class="tag">LEARN • EXPLORE • GROW</span>
-
-<h1>Discover ideas.<br>Build skills.<br>Grow your future.</h1>
-
+<span class="tag">A GLOBAL DIGITAL PLATFORM</span>
+<h1>Explore Beyond<br>Boundaries.</h1>
 <p>
-Your destination for Artificial Intelligence, Technology,
-Web3, Blockchain, Digital Business and Online Opportunities.
+Discover Artificial Intelligence, Technology, Web3, Blockchain,
+Cryptocurrency, Digital Business, Online Opportunities and
+the future of digital innovation.
 </p>
-
 <div class="actions">
 <button onclick="go('categories')">Explore SholaVerse</button>
-<button class="secondary" onclick="go('newsletter')">Join Newsletter</button>
+<button class="secondary" onclick="go('advertise')">Advertise With Us</button>
 </div>
-
 <p id="welcome" class="muted">Welcome to SholaVerse.</p>
 </section>
 
-<!-- CATEGORIES -->
+<div class="ad-slot">
+Advertisement space — advertising activation pending approval.
+</div>
 
 <section class="section" id="categories">
-
 <h2>Explore Our World</h2>
+<div class="grid" id="categoryGrid"></div>
+</section>
+
+<section class="section" id="articles">
+<div class="sectionhead">
+<h2>Latest Articles & News</h2>
+<input id="search" placeholder="Search articles..." style="max-width:280px" oninput="renderArticles()">
+</div>
+<div id="categoriesFilter" class="tabs"></div>
+<div id="articleList" class="grid">Loading articles...</div>
+</section>
+
+<div class="ad-slot">Advertisement space</div>
+
+<section class="section" id="books">
+<h2>Digital Books & Resources</h2>
+<p class="muted">Discover digital learning resources and publications.</p>
+<div id="bookList" class="grid">Loading books...</div>
+</section>
+
+<section class="section" id="affiliate">
+<div class="panel">
+<span class="tag">GLOBAL PARTNERSHIPS</span>
+<h2>Affiliate Marketing</h2>
+<p>
+Discover useful technology products, software, AI tools and
+digital services through affiliate recommendations.
+</p>
+<p class="muted">
+SholaVerse may earn a commission when visitors purchase
+eligible products through affiliate links. Affiliate relationships
+will be disclosed where applicable.
+</p>
+<button onclick="advertiseType('Affiliate partnership')">
+Become an Affiliate Partner
+</button>
+</div>
+</section>
+
+<section class="section" id="web3">
+<div class="panel">
+<span class="tag">DECENTRALISED TECHNOLOGY</span>
+<h2>Web3 & Blockchain</h2>
+<p>
+Explore blockchain education, cryptocurrency, DeFi, NFTs,
+digital wallets, airdrops and decentralised applications.
+</p>
+<button onclick="chooseCategory('Web3')">Explore Web3 Articles</button>
+</div>
+</section>
+
+<section class="section" id="sponsored">
+<div class="panel">
+<span class="tag">BRAND PROMOTION</span>
+<h2>Sponsored Content</h2>
+<p>
+Promote your products, services, software, technology tools
+and digital projects to our audience.
+</p>
+<button onclick="advertiseType('Sponsored content')">
+Request Sponsored Promotion
+</button>
+</div>
+</section>
+
+<section class="section" id="advertise">
+<span class="tag">BUSINESS ADVERTISING</span>
+<h2>Advertise With SholaVerse</h2>
+<p class="muted">
+Connect your brand with an audience interested in AI,
+technology, Web3 and digital business.
+</p>
 
 <div class="grid">
 
-<div class="card category-card">
-<span class="tag">01</span>
-<div>
-<h3>Artificial Intelligence</h3>
-<p class="muted">AI tools, automation, applications and tutorials.</p>
-</div>
-<button onclick="chooseCategory('AI')">Explore AI</button>
-</div>
-
-<div class="card category-card">
-<span class="tag">02</span>
-<div>
-<h3>Technology</h3>
-<p class="muted">Technology news, gadgets and innovation.</p>
-</div>
-<button onclick="chooseCategory('Technology')">Explore Technology</button>
+<div class="card">
+<h3>Starter Package</h3>
+<h2>₦25,000</h2>
+<p>Proposed introductory price.</p>
+<ul>
+<li>Website banner placement</li>
+<li>7-day campaign</li>
+<li>Business description</li>
+<li>Website link</li>
+</ul>
+<button onclick="advertisePackage('Starter Package')">Choose Package</button>
 </div>
 
-<div class="card category-card">
-<span class="tag">03</span>
-<div>
-<h3>Web3 & Blockchain</h3>
-<p class="muted">Understand blockchain, decentralisation and Web3.</p>
-</div>
-<button onclick="chooseCategory('Web3')">Explore Web3</button>
-</div>
-
-<div class="card category-card">
-<span class="tag">04</span>
-<div>
-<h3>Cryptocurrency</h3>
-<p class="muted">Crypto education, wallets, security and research.</p>
-</div>
-<button onclick="chooseCategory('Crypto')">Explore Crypto</button>
+<div class="card">
+<h3>Growth Package</h3>
+<h2>₦50,000</h2>
+<p>Proposed introductory price.</p>
+<ul>
+<li>Website banner</li>
+<li>Sponsored article</li>
+<li>14-day campaign</li>
+<li>Product feature</li>
+</ul>
+<button onclick="advertisePackage('Growth Package')">Choose Package</button>
 </div>
 
-<div class="card category-card">
-<span class="tag">05</span>
-<div>
-<h3>DeFi & NFTs</h3>
-<p class="muted">Learn about decentralised finance and digital assets.</p>
-</div>
-<button onclick="chooseCategory('DeFi')">Explore DeFi</button>
-</div>
-
-<div class="card category-card">
-<span class="tag">06</span>
-<div>
-<h3>Airdrops & Opportunities</h3>
-<p class="muted">Discover opportunities and learn how to stay safe.</p>
-</div>
-<button onclick="chooseCategory('Airdrops')">Explore Opportunities</button>
+<div class="card">
+<h3>Premium Package</h3>
+<h2>₦100,000</h2>
+<p>Proposed introductory price.</p>
+<ul>
+<li>Homepage promotion</li>
+<li>Sponsored article</li>
+<li>Product review</li>
+<li>30-day campaign</li>
+</ul>
+<button onclick="advertisePackage('Premium Package')">Choose Package</button>
 </div>
 
-<div class="card category-card">
-<span class="tag">07</span>
-<div>
-<h3>Digital Business</h3>
-<p class="muted">Online business, entrepreneurship and marketing.</p>
-</div>
-<button onclick="chooseCategory('Business')">Explore Business</button>
-</div>
-
-<div class="card category-card">
-<span class="tag">08</span>
-<div>
-<h3>Online Income</h3>
-<p class="muted">Digital skills, remote work and online opportunities.</p>
-</div>
-<button onclick="chooseCategory('Online Income')">Explore Income</button>
-</div>
-
-<div class="card category-card">
-<span class="tag">09</span>
-<div>
-<h3>Tutorials & Guides</h3>
-<p class="muted">Practical guides that help you develop skills.</p>
-</div>
-<button onclick="chooseCategory('Tutorials')">Explore Tutorials</button>
-</div>
-
-<div class="card category-card">
-<span class="tag">10</span>
-<div>
-<h3>News & Updates</h3>
-<p class="muted">Stay informed about developments in the digital world.</p>
-</div>
-<button onclick="chooseCategory('News')">Explore News</button>
+<div class="card">
+<h3>Business Partnership</h3>
+<h2>Custom Price</h2>
+<ul>
+<li>Long-term campaigns</li>
+<li>Multiple promotions</li>
+<li>Affiliate opportunities</li>
+<li>Custom arrangements</li>
+</ul>
+<button onclick="advertisePackage('Business Partnership')">Contact Us</button>
 </div>
 
 </div>
+
+<div class="notice">
+Prices are proposed introductory rates and may change.
+Campaigns are subject to approval. Payment arrangements
+must be agreed before publication. Results and sales are
+not guaranteed.
+</div>
+
+<h3>Submit an Advertising or Partnership Request</h3>
+
+<form id="advertForm" class="panel">
+<div class="field">
+<label>Company / Business Name</label>
+<input id="adCompany" required>
+</div>
+<div class="row">
+<div class="field">
+<label>Contact Person</label>
+<input id="adName" required>
+</div>
+<div class="field">
+<label>Business Email</label>
+<input id="adEmail" type="email" required>
+</div>
+</div>
+<div class="field">
+<label>Website or Product Link</label>
+<input id="adWebsite" type="url">
+</div>
+<div class="field">
+<label>Advertising Service</label>
+<select id="adType" required>
+<option value="">Choose service</option>
+<option>Website banner</option>
+<option>Sponsored article</option>
+<option>Product review</option>
+<option>Homepage promotion</option>
+<option>Affiliate partnership</option>
+<option>Sponsored content</option>
+<option>Business partnership</option>
+<option>Custom promotion</option>
+</select>
+</div>
+<div class="field">
+<label>Advertising Package</label>
+<select id="adPackage">
+<option>Not selected</option>
+<option>Starter Package</option>
+<option>Growth Package</option>
+<option>Premium Package</option>
+<option>Business Partnership</option>
+<option>Custom Package</option>
+</select>
+</div>
+<div class="field">
+<label>Estimated Budget and Currency</label>
+<input id="adBudget" placeholder="e.g. ₦50,000 or $100">
+</div>
+<div class="field">
+<label>Campaign Details</label>
+<textarea id="adDetails" required></textarea>
+</div>
+<button>Submit Request</button>
+<div id="advertMsg"></div>
+</form>
 </section>
 
-<!-- ARTICLES -->
-
-<section class="section" id="articles">
-
-<div class="sectionhead">
-<h2>Latest Articles</h2>
-<input id="search" placeholder="Search articles..." style="max-width:280px" oninput="renderArticles()">
+<section class="section" id="services">
+<h2>Digital Services</h2>
+<p class="muted">Explore our digital and technology services.</p>
+<div class="grid">
+<div class="card">
+<h3>Web Development</h3>
+<p class="muted">Website design and development.</p>
+<button onclick="serviceRequest('Web Development')">Enquire</button>
 </div>
-
-<div id="categoriesFilter" class="tabs"></div>
-
-<div id="articleList" class="grid">
-Loading articles...
+<div class="card">
+<h3>Programming</h3>
+<p class="muted">Programming and software solutions.</p>
+<button onclick="serviceRequest('Programming')">Enquire</button>
 </div>
-
+<div class="card">
+<h3>Digital Marketing</h3>
+<p class="muted">Online marketing and promotion.</p>
+<button onclick="serviceRequest('Digital Marketing')">Enquire</button>
+</div>
+<div class="card">
+<h3>Business Promotion</h3>
+<p class="muted">Promotional campaigns and visibility.</p>
+<button onclick="serviceRequest('Business Promotion')">Enquire</button>
+</div>
+</div>
 </section>
-
-<!-- BOOKS -->
-
-<section class="section" id="books">
-
-<h2>Digital Books & Resources</h2>
-
-<p class="muted">
-Discover digital resources to help you learn and grow.
-</p>
-
-<div id="bookList" class="grid">
-Loading books...
-</div>
-
-</section>
-
-<!-- NEWSLETTER AND CONTACT -->
 
 <section class="section grid">
-
 <div class="panel" id="newsletter">
-
 <h2>Join Our Newsletter</h2>
-
-<p class="muted">
-Receive updates about AI, technology, Web3 and digital opportunities.
-</p>
-
+<p class="muted">Receive updates about the digital world.</p>
 <form id="newsletterForm">
 <div class="field">
-<label>Email address</label>
+<label>Email Address</label>
 <input type="email" id="newsEmail" required>
 </div>
 <button>Subscribe</button>
 </form>
-
 <div id="newsMsg"></div>
 </div>
 
 <div class="panel" id="contact">
-
 <h2>Contact SholaVerse</h2>
-
 <form id="contactForm">
-
 <div class="field">
 <label>Name</label>
 <input id="cName" required>
 </div>
-
 <div class="field">
 <label>Email</label>
 <input id="cEmail" type="email" required>
 </div>
-
 <div class="field">
 <label>Subject</label>
 <input id="cSubject" required>
 </div>
-
 <div class="field">
 <label>Message</label>
 <textarea id="cMessage" required></textarea>
 </div>
-
 <button>Send Message</button>
-
 </form>
-
 <div id="contactMsg"></div>
 </div>
-
 </section>
 
-<!-- USER DASHBOARD -->
-
+<!-- MEMBER DASHBOARD -->
 <section class="section panel hidden" id="userDashboard">
-
-<div class="sectionhead">
-<div>
-<span class="tag">MEMBER AREA</span>
 <h2>My SholaVerse Dashboard</h2>
-<p class="muted">Welcome to your personal account.</p>
-</div>
-
-<button class="secondary" onclick="openAuth()">Account Settings</button>
-</div>
-
 <div class="grid">
-
 <div class="card">
 <h3>Account</h3>
-<p id="dashName">Member</p>
+<p id="dashName"></p>
 <p id="dashEmail" class="muted"></p>
 </div>
-
 <div class="card">
 <h3>Membership</h3>
-<p id="dashRole">Standard Member</p>
-<p class="muted">Your SholaVerse account.</p>
+<p id="dashRole"></p>
 </div>
-
-<div class="card">
-<h3>Explore</h3>
-<p class="muted">Discover new articles and learning resources.</p>
-<button onclick="go('categories')">Explore Content</button>
 </div>
-
-</div>
-
-<div class="divider"></div>
-
-<h3>Account Information</h3>
-<p class="muted">Update your name and profile picture from Account Settings.</p>
-
-<button class="secondary" onclick="signOut()">Logout</button>
-
+<button class="secondary" onclick="openAuth()">Account Settings</button>
+<button class="danger" onclick="signOut()">Logout</button>
 </section>
 
 <!-- ADMIN DASHBOARD -->
-
 <section class="section panel hidden" id="adminPanel">
-
 <div class="sectionhead">
-<div>
-<span class="tag">ADMINISTRATION</span>
 <h2>SholaVerse Admin Dashboard</h2>
-<p class="muted">Manage website content and messages.</p>
-</div>
-
-<button class="secondary" onclick="hideAdmin()">Close</button>
+<button class="secondary" onclick="hideAllDashboards()">Close</button>
 </div>
 
 <div class="tabs">
 <button onclick="adminTab('articlesAdmin')">Articles</button>
 <button class="secondary" onclick="adminTab('booksAdmin')">Books</button>
 <button class="secondary" onclick="adminTab('manageAdmin')">Manage Content</button>
-<button class="secondary" onclick="adminTab('inboxAdmin')">Messages</button>
+<button class="secondary" onclick="adminTab('inboxAdmin')">Messages & Requests</button>
 </div>
-
-<!-- ARTICLE FORM -->
 
 <div id="articlesAdmin">
-
 <h3>Publish an Article</h3>
-
 <form id="articleForm">
-
 <input type="hidden" id="articleId">
-
-<div class="field">
-<label>Article Title</label>
-<input id="aTitle" required>
-</div>
-
-<div class="field">
-<label>Slug</label>
-<input id="aSlug" required>
-</div>
-
-<div class="field">
-<label>Excerpt</label>
-<textarea id="aExcerpt"></textarea>
-</div>
-
-<div class="field">
-<label>Full Article</label>
-<textarea id="aContent" style="min-height:220px" required></textarea>
-</div>
-
+<div class="field"><label>Title</label><input id="aTitle" required></div>
+<div class="field"><label>Slug</label><input id="aSlug" required></div>
+<div class="field"><label>Excerpt</label><textarea id="aExcerpt"></textarea></div>
+<div class="field"><label>Full Article</label><textarea id="aContent" style="min-height:220px" required></textarea></div>
 <div class="row">
-
 <div class="field">
 <label>Category</label>
 <select id="aCategory">
-<option>AI</option>
-<option>Technology</option>
-<option>Web3</option>
-<option>Crypto</option>
-<option>DeFi</option>
-<option>NFTs</option>
-<option>Airdrops</option>
-<option>Business</option>
-<option>Online Income</option>
-<option>Tutorials</option>
-<option>News</option>
+<option>AI</option><option>Technology</option>
+<option>Web Development</option><option>Programming</option>
+<option>Web3</option><option>Crypto</option><option>DeFi</option>
+<option>NFTs</option><option>Airdrops</option>
+<option>Business</option><option>Affiliate Marketing</option>
+<option>Online Income</option><option>Tutorials</option><option>News</option>
 </select>
 </div>
-
 <div class="field">
 <label>Status</label>
 <select id="aStatus">
@@ -571,57 +479,24 @@ Receive updates about AI, technology, Web3 and digital opportunities.
 <option value="draft">Draft</option>
 </select>
 </div>
-
 </div>
-
 <button>Save Article</button>
 <button type="button" class="secondary" onclick="resetArticle()">Clear</button>
-
 </form>
-
 <div id="aMsg"></div>
-
 </div>
-
-<!-- BOOK FORM -->
 
 <div id="booksAdmin" class="hidden">
-
 <h3>Add a Digital Book</h3>
-
 <form id="bookForm">
-
 <input type="hidden" id="bookId">
-
-<div class="field">
-<label>Book Title</label>
-<input id="bTitle" required>
-</div>
-
-<div class="field">
-<label>Description</label>
-<textarea id="bDescription"></textarea>
-</div>
-
+<div class="field"><label>Book Title</label><input id="bTitle" required></div>
+<div class="field"><label>Description</label><textarea id="bDescription"></textarea></div>
 <div class="row">
-
-<div class="field">
-<label>Author</label>
-<input id="bAuthor">
+<div class="field"><label>Author</label><input id="bAuthor"></div>
+<div class="field"><label>Price (₦)</label><input id="bPrice" type="number" min="0" value="0"></div>
 </div>
-
-<div class="field">
-<label>Price (₦)</label>
-<input id="bPrice" type="number" min="0" value="0">
-</div>
-
-</div>
-
-<div class="field">
-<label>Cover Image URL</label>
-<input id="bCover" type="url">
-</div>
-
+<div class="field"><label>Cover Image URL</label><input id="bCover" type="url"></div>
 <div class="field">
 <label>Status</label>
 <select id="bStatus">
@@ -629,1373 +504,750 @@ Receive updates about AI, technology, Web3 and digital opportunities.
 <option value="draft">Draft</option>
 </select>
 </div>
-
 <button>Save Book</button>
-
 </form>
-
 <div id="bMsg"></div>
-
 </div>
-
-<!-- CONTENT MANAGEMENT -->
 
 <div id="manageAdmin" class="hidden">
-
 <h3>Manage Articles and Books</h3>
-
 <div id="manageList"></div>
-
 </div>
-
-<!-- INBOX -->
 
 <div id="inboxAdmin" class="hidden">
-
-<h3>Contact Messages</h3>
-
+<h3>Contact, Advertising & Partnership Requests</h3>
 <div id="messagesList"></div>
-
 <h3>Newsletter Subscribers</h3>
-
 <div id="subscribersList"></div>
-
 </div>
-
 </section>
 
-<!-- OWNER CONTROL CENTRE -->
-
+<!-- OWNER DASHBOARD -->
 <section class="section panel hidden" id="ownerPanel">
-
 <div class="sectionhead">
-
 <div>
 <span class="tag">OWNER ONLY</span>
 <h2>SholaVerse Owner Control Centre</h2>
-<p class="muted">Private controls for the platform owner.</p>
 </div>
-
-<button class="secondary" onclick="hideOwner()">Close</button>
-
+<button class="secondary" onclick="hideAllDashboards()">Close</button>
 </div>
-
 <div class="grid">
-
 <div class="card">
 <h3>Platform Status</h3>
-<p>SholaVerse website</p>
-<strong>Connected to Supabase</strong>
+<p>Supabase connection</p>
+<strong>Connected when authentication succeeds</strong>
 </div>
-
 <div class="card">
 <h3>Owner Account</h3>
 <p id="ownerEmail"></p>
 <strong>Owner access</strong>
 </div>
-
 <div class="card">
 <h3>Content Management</h3>
-<p class="muted">Manage published content.</p>
 <button onclick="showAdmin()">Open Admin Dashboard</button>
 </div>
-
+<div class="card">
+<h3>Advertising Requests</h3>
+<p class="muted">Review company enquiries.</p>
+<button onclick="showAdmin();adminTab('inboxAdmin')">View Requests</button>
 </div>
-
-<div class="divider"></div>
-
-<h3>Important Platform Information</h3>
-
+</div>
+<hr class="divider">
+<h3>Revenue and Payment Setup</h3>
 <p class="muted">
-Payment processing, revenue reporting, automatic payouts,
-and advanced user management require additional secure
-backend services and payment-provider integration.
+Advertising revenue, affiliate commissions, digital sales,
+payment processing and automatic payouts require secure
+backend integrations and approved provider accounts.
 </p>
-
 <p class="muted">
-Never share your Supabase secret key or payment secret key
-in this website's frontend code.
+Never place Supabase service-role keys or payment secret keys
+in public frontend code.
 </p>
+</section>
 
+<!-- ABOUT AND POLICIES -->
+<section class="section panel" id="about">
+<h2>About SholaVerse</h2>
+<p>
+SholaVerse is a global digital learning and discovery platform
+focused on AI, technology, Web3, blockchain, digital business,
+online opportunities and practical digital education.
+</p>
+<p>Our mission is to make useful digital knowledge and opportunities accessible worldwide.</p>
+</section>
+
+<section class="section panel" id="privacy">
+<h2>Privacy Policy</h2>
+<p>
+SholaVerse may collect information voluntarily submitted
+through account registration, newsletter subscriptions,
+contact forms and business enquiries.
+</p>
+<p>
+Information is used to operate the platform, respond to
+enquiries and improve the user experience. Third-party
+services may process information under their own privacy
+policies. Do not submit passwords, wallet recovery phrases
+or sensitive financial credentials through public forms.
+</p>
+</section>
+
+<section class="section panel" id="terms">
+<h2>Terms of Use</h2>
+<p>
+Visitors must use SholaVerse lawfully and responsibly.
+Articles and educational materials are for general
+informational purposes and are not financial, investment,
+legal or professional advice.
+</p>
+<p>
+SholaVerse may review, refuse or remove advertising and
+promotional content. Visitors should independently verify
+information before making important decisions.
+</p>
+</section>
+
+<section class="section panel" id="disclosure">
+<h2>Affiliate Disclosure</h2>
+<p>
+Some SholaVerse content may contain affiliate links.
+We may earn a commission from eligible purchases made
+through those links. Affiliate relationships will be
+disclosed where applicable.
+</p>
 </section>
 
 </main>
 
 <footer>
-
 <strong>SholaVerse</strong><br>
-Learn • Explore • Grow<br>
-
-AI • Technology • Web3 • Digital Business<br>
-
+Explore Beyond Boundaries.<br>
+AI • Technology • Web3 • Digital Business • Global Opportunities
+<p>
+<a href="#about">About</a>
+<a href="#privacy">Privacy Policy</a>
+<a href="#terms">Terms</a>
+<a href="#disclosure">Affiliate Disclosure</a>
+<a href="#contact">Contact</a>
+<a href="#advertise">Advertise</a>
+</p>
 © <span id="year"></span> SholaVerse. All rights reserved.
-
 </footer>
 
 </div>
 
 <!-- ACCOUNT MODAL -->
-
 <div class="modal hidden" id="authModal">
-
 <div class="modalbox">
-
 <div class="sectionhead">
 <h2 id="authTitle">Your Account</h2>
 <button class="secondary" onclick="closeAuth()">Close</button>
 </div>
-
 <div class="tabs">
-
 <button onclick="authMode('login')">Login</button>
 <button class="secondary" onclick="authMode('signup')">Register</button>
 <button class="secondary" onclick="authMode('reset')">Forgot Password</button>
-
 </div>
 
 <form id="authForm">
-
 <div class="field hidden" id="nameField">
-<label>Your Name</label>
-<input id="authName">
+<label>Your Name</label><input id="authName">
 </div>
-
 <div class="field">
-<label>Email Address</label>
-<input type="email" id="authEmail" required>
+<label>Email Address</label><input type="email" id="authEmail" required>
 </div>
-
 <div class="field" id="passwordField">
-
 <label>Password</label>
-
 <div class="password-wrap">
 <input type="password" id="authPassword" minlength="6">
 <button type="button" class="eye" onclick="togglePassword('authPassword',this)">👁️</button>
 </div>
-
 </div>
-
 <div class="field hidden" id="confirmField">
-
 <label>Confirm Password</label>
-
 <div class="password-wrap">
 <input type="password" id="authConfirm" minlength="6">
 <button type="button" class="eye" onclick="togglePassword('authConfirm',this)">👁️</button>
 </div>
-
 </div>
-
 <button id="authSubmit">Login</button>
-
 </form>
 
 <div id="authMsg"></div>
 
 <div id="profileBox" class="hidden">
-
 <hr class="divider">
-
 <h3>Your Profile</h3>
-
 <form id="profileForm">
-
-<div class="field">
-<label>Display Name</label>
-<input id="profileName">
-</div>
-
-<div class="field">
-<label>Profile Picture URL</label>
-<input id="profileAvatar" type="url">
-</div>
-
+<div class="field"><label>Display Name</label><input id="profileName"></div>
+<div class="field"><label>Profile Picture URL</label><input id="profileAvatar" type="url"></div>
 <button>Save Profile</button>
-
 </form>
-
-<button class="secondary" onclick="signOut()">Logout</button>
-
+<button class="danger" onclick="signOut()">Logout</button>
 </div>
 
+<div id="recoveryBox" class="hidden">
+<h3>Choose a New Password</h3>
+<form id="recoveryForm">
+<div class="field">
+<label>New Password</label>
+<input type="password" id="newPassword" minlength="6" required>
 </div>
-
+<button>Update Password</button>
+</form>
+<div id="recoveryMsg"></div>
+</div>
+</div>
 </div>
 
 <script>
-
-/* =====================================
-   SUPABASE CONNECTION
-===================================== */
-
+/* SUPABASE CONNECTION */
 const SUPABASE_URL="https://pnhamojoewrxhymnxfli.supabase.co";
-
 const SUPABASE_KEY="sb_publishable_gpI1OttRhJcLgbjxuG13yw_9X9W6s8G";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db=window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-
-let currentUser=null;
-let currentRole="";
-
-let isAdmin=false;
-let isOwner=false;
-
-let articles=[];
-let books=[];
-
-let activeCategory="All";
-let authCurrentMode="login";
-
+let currentUser=null,currentRole="";
+let isAdmin=false,isOwner=false;
+let articles=[],books=[];
+let activeCategory="All",authCurrentMode="login";
 const $=id=>document.getElementById(id);
 
-
-/* =====================================
-   GENERAL FUNCTIONS
-===================================== */
-
-function go(id){
-$(id).scrollIntoView({behavior:"smooth"});
-}
-
+/* GENERAL */
+function go(id){$(id)?.scrollIntoView({behavior:"smooth"});}
 function escapeHTML(v=""){
 return String(v).replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
-
 function showMessage(id,text,error=false){
-$(id).innerHTML=text
-?`<div class="notice ${error?"error":"success"}">${escapeHTML(text)}</div>`
-:"";
+$(id).innerHTML=text?`<div class="notice ${error?"error":"success"}">${escapeHTML(text)}</div>`:"";
 }
-
 function slugify(s){
-return s.toLowerCase().trim()
-.replace(/[^a-z0-9]+/g,"-")
-.replace(/^-|-$/g,"");
+return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 }
-
 function togglePassword(id,button){
-
 const input=$(id);
-
-if(input.type==="password"){
-input.type="text";
-button.textContent="🙈";
-}else{
-input.type="password";
-button.textContent="👁️";
+input.type=input.type==="password"?"text":"password";
+button.textContent=input.type==="password"?"👁️":"🙈";
 }
 
+/* CATEGORIES */
+const categoryData=[
+["AI","Artificial Intelligence","AI tools, automation and tutorials."],
+["Technology","Technology","Technology news, gadgets and innovation."],
+["Web Development","Web Development","Websites and development."],
+["Programming","Programming","Software development and coding."],
+["Web3","Web3 & Blockchain","Blockchain and decentralised technology."],
+["Crypto","Cryptocurrency","Crypto education and research."],
+["DeFi","DeFi & NFTs","Decentralised finance."],
+["NFTs","NFTs","Digital assets and NFT education."],
+["Airdrops","Airdrops & Opportunities","Airdrop information and safety."],
+["Business","Digital Business","Entrepreneurship and marketing."],
+["Affiliate Marketing","Affiliate Marketing","Partnerships and commissions."],
+["Online Income","Online Income","Remote work and digital opportunities."],
+["Tutorials","Tutorials & Guides","Practical learning resources."],
+["News","News & Updates","Developments in the digital world."]
+];
+
+$("categoryGrid").innerHTML=categoryData.map((c,i)=>`
+<div class="card category-card">
+<span class="tag">${String(i+1).padStart(2,"0")}</span>
+<div><h3>${escapeHTML(c[1])}</h3><p class="muted">${escapeHTML(c[2])}</p></div>
+<button onclick="chooseCategory('${escapeHTML(c[0])}')">Explore</button>
+</div>`).join("");
+
+function chooseCategory(c){activeCategory=c;renderArticles();go("articles");}
+
+/* DASHBOARDS */
+function hideAllDashboards(){
+["userDashboard","adminPanel","ownerPanel"].forEach(id=>$(id).classList.add("hidden"));
 }
-
-function chooseCategory(category){
-
-activeCategory=category;
-
-renderArticles();
-
-go("articles");
-
+function showDashboard(){
+if(!currentUser){openAuth();return;}
+hideAllDashboards();
+$("userDashboard").classList.remove("hidden");
+go("userDashboard");
 }
+function showAdmin(){
+if(!isAdmin){alert("Administrator access only.");return;}
+hideAllDashboards();
+$("adminPanel").classList.remove("hidden");
+adminTab("articlesAdmin");
+go("adminPanel");
+}
+function showOwner(){
+if(!isOwner){alert("Owner access only.");return;}
+hideAllDashboards();
+$("ownerPanel").classList.remove("hidden");
+go("ownerPanel");
+}
+function hideAdmin(){hideAllDashboards();}
+function hideOwner(){hideAllDashboards();}
 
-
-/* =====================================
-   AUTHENTICATION
-===================================== */
-
+/* AUTHENTICATION */
 function openAuth(){
-
 $("authModal").classList.remove("hidden");
-
-authMode(currentUser?"login":"login");
-
-if(currentUser){
-$("profileBox").classList.remove("hidden");
+$("recoveryBox").classList.add("hidden");
+authMode("login");
 }
-
-}
-
-function closeAuth(){
-$("authModal").classList.add("hidden");
-}
+function closeAuth(){$("authModal").classList.add("hidden");}
 
 function authMode(mode){
-
 authCurrentMode=mode;
-
 $("authMsg").innerHTML="";
-
 $("authForm").classList.remove("hidden");
-
+$("recoveryBox").classList.add("hidden");
 $("authTitle").textContent={
-login:"Welcome Back",
-signup:"Create Your Account",
-reset:"Reset Your Password"
+login:"Welcome Back",signup:"Create Your Account",reset:"Reset Password"
 }[mode];
-
 $("nameField").classList.toggle("hidden",mode!=="signup");
-
 $("passwordField").classList.toggle("hidden",mode==="reset");
-
 $("confirmField").classList.toggle("hidden",mode!=="signup");
-
 $("authPassword").required=mode!=="reset";
-
 $("authConfirm").required=mode==="signup";
-
 $("authSubmit").textContent={
-login:"Login",
-signup:"Create Account",
-reset:"Send Reset Email"
+login:"Login",signup:"Create Account",reset:"Send Reset Email"
 }[mode];
-
 $("profileBox").classList.toggle("hidden",!currentUser);
-
 }
 
 $("authForm").addEventListener("submit",async e=>{
-
 e.preventDefault();
-
 const email=$("authEmail").value.trim();
-
 const password=$("authPassword").value;
-
 $("authSubmit").disabled=true;
-
 try{
-
 let result;
-
 if(authCurrentMode==="signup"){
-
-if(password!==$("authConfirm").value){
-throw new Error("Passwords do not match.");
-}
-
-if(password.length<6){
-throw new Error("Password must contain at least 6 characters.");
-}
-
+if(password!==$("authConfirm").value)throw new Error("Passwords do not match.");
+if(password.length<6)throw new Error("Password must be at least 6 characters.");
 result=await db.auth.signUp({
-
-email,
-password,
-
-options:{
-data:{
-display_name:$("authName").value.trim()
-}
-}
-
+email,password,
+options:{data:{display_name:$("authName").value.trim()}}
 });
-
 if(result.error)throw result.error;
-
-showMessage(
-"authMsg",
-"Account created. Check your email for verification."
-);
-
-}
-
-else if(authCurrentMode==="reset"){
-
+showMessage("authMsg","Account created. Check your email for verification.");
+}else if(authCurrentMode==="reset"){
 result=await db.auth.resetPasswordForEmail(email,{
 redirectTo:location.origin+location.pathname
 });
-
 if(result.error)throw result.error;
-
-showMessage("authMsg","Password reset link sent.");
-
-}
-
-else{
-
-result=await db.auth.signInWithPassword({
-email,
-password
-});
-
+showMessage("authMsg","Password reset email sent.");
+}else{
+result=await db.auth.signInWithPassword({email,password});
 if(result.error)throw result.error;
-
 await checkUser(result.data.user);
-
-showMessage("authMsg","Login successful.");
-
 closeAuth();
-
-showDashboard();
-
+if(isOwner)showOwner();
+else if(isAdmin)showAdmin();
+else showDashboard();
 }
-
-}catch(error){
-
-showMessage("authMsg",error.message,true);
-
-}finally{
-
-$("authSubmit").disabled=false;
-
-}
-
+}catch(error){showMessage("authMsg",error.message,true);}
+finally{$("authSubmit").disabled=false;}
 });
-
 
 /* PASSWORD RECOVERY */
-
-const recoveryForm=document.createElement("form");
-
-recoveryForm.id="recoveryForm";
-
-recoveryForm.className="hidden";
-
-recoveryForm.innerHTML=`
-
-<h3>Choose a New Password</h3>
-
-<div class="field">
-<label>New Password</label>
-<div class="password-wrap">
-<input id="newPassword" type="password" minlength="6" required>
-<button type="button" class="eye" onclick="togglePassword('newPassword',this)">👁️</button>
-</div>
-</div>
-
-<button>Update Password</button>
-
-<div id="recoveryMsg"></div>
-
-`;
-
-$("authForm").after(recoveryForm);
-
-recoveryForm.addEventListener("submit",async e=>{
-
+$("recoveryForm").addEventListener("submit",async e=>{
 e.preventDefault();
-
-const password=$("newPassword").value;
-
-const {error}=await db.auth.updateUser({
-password
+const {error}=await db.auth.updateUser({password:$("newPassword").value});
+if(error)showMessage("recoveryMsg",error.message,true);
+else showMessage("recoveryMsg","Password updated successfully.");
 });
 
-if(error){
-showMessage("recoveryMsg",error.message,true);
-}else{
-showMessage("recoveryMsg","Password updated successfully.");
-}
-
-});
-
-
-/* =====================================
-   USER PROFILE AND ROLES
-===================================== */
-
+/* PROFILE AND ROLES */
 async function checkUser(user){
-
 currentUser=user||null;
-
 currentRole="";
-
 isAdmin=false;
 isOwner=false;
-
-$("adminNav").classList.add("hidden");
-$("ownerNav").classList.add("hidden");
-$("dashboardNav").classList.add("hidden");
-
-$("userDashboard").classList.add("hidden");
-$("adminPanel").classList.add("hidden");
-$("ownerPanel").classList.add("hidden");
+hideAllDashboards();
+["adminNav","ownerNav","dashboardNav"].forEach(id=>$(id).classList.add("hidden"));
 
 if(!currentUser){
-
 $("welcome").textContent="Welcome to SholaVerse.";
-
 $("profileBox").classList.add("hidden");
-
 return;
 }
 
 const {data,error}=await db.from("profiles")
 .select("display_name,avatar_url,role")
-.eq("id",currentUser.id)
-.maybeSingle();
+.eq("id",currentUser.id).maybeSingle();
 
-if(error){
-console.error("Profile error:",error.message);
-}
+if(error)console.error("Profile error:",error.message);
 
 currentRole=data?.role||"";
-
 isOwner=currentRole==="owner";
-
 isAdmin=currentRole==="admin"||isOwner;
 
-$("welcome").textContent=
-"Welcome "+(data?.display_name||currentUser.email)+"!";
-
+$("welcome").textContent="Welcome "+(data?.display_name||currentUser.email)+"!";
 $("dashboardNav").classList.remove("hidden");
-
 $("adminNav").classList.toggle("hidden",!isAdmin);
-
 $("ownerNav").classList.toggle("hidden",!isOwner);
-
 $("dashName").textContent=data?.display_name||"SholaVerse Member";
-
 $("dashEmail").textContent=currentUser.email;
-
-$("dashRole").textContent=
-isOwner?"Platform Owner":
-isAdmin?"Administrator":"Standard Member";
-
+$("dashRole").textContent=isOwner?"Platform Owner":isAdmin?"Administrator":"Standard Member";
 $("ownerEmail").textContent=currentUser.email;
-
 $("profileBox").classList.remove("hidden");
-
 $("profileName").value=data?.display_name||"";
-
 $("profileAvatar").value=data?.avatar_url||"";
-
 }
 
 async function signOut(){
-
 await db.auth.signOut();
-
 await checkUser(null);
-
 closeAuth();
-
 alert("You have logged out.");
-
 }
 
 $("profileForm").addEventListener("submit",async e=>{
-
 e.preventDefault();
-
 if(!currentUser)return;
-
 const {error}=await db.from("profiles").update({
-
 display_name:$("profileName").value.trim(),
-
 avatar_url:$("profileAvatar").value.trim()||null
-
 }).eq("id",currentUser.id);
-
-if(error){
-
-showMessage("authMsg",error.message,true);
-
-}else{
-
-showMessage("authMsg","Profile updated successfully.");
-
+if(error)showMessage("authMsg",error.message,true);
+else{
+showMessage("authMsg","Profile updated.");
 await checkUser(currentUser);
-
 }
-
 });
 
-
-/* =====================================
-   USER DASHBOARD
-===================================== */
-
-function showDashboard(){
-
-if(!currentUser){
-openAuth();
-return;
-}
-
-$("userDashboard").classList.remove("hidden");
-
-go("userDashboard");
-
-}
-
-
-/* =====================================
-   ARTICLES
-===================================== */
-
+/* ARTICLES */
 async function loadArticles(){
-
-const {data,error}=await db.from("articles")
-.select("*")
-.eq("status","published")
-.order("published_at",{ascending:false});
-
+const {data,error}=await db.from("articles").select("*")
+.eq("status","published").order("published_at",{ascending:false});
 if(error){
-
 $("articleList").textContent="Unable to load articles.";
-
 console.error(error);
-
 return;
-
 }
-
 articles=data||[];
-
 renderCategories();
-
 renderArticles();
-
 }
 
 function renderCategories(){
-
-const categories=[
-"All",
-...new Set(articles.map(a=>a.category).filter(Boolean))
-];
-
+const categories=["All",...new Set(articles.map(a=>a.category).filter(Boolean))];
 $("categoriesFilter").innerHTML=categories.map(c=>`
-
-<button class="secondary"
-onclick="setCategory('${escapeHTML(c)}')">
-
-${escapeHTML(c)}
-
-</button>
-
+<button class="secondary" onclick="setCategory('${escapeHTML(c)}')">${escapeHTML(c)}</button>
 `).join("");
-
 }
 
-function setCategory(category){
-
-activeCategory=category;
-
-renderArticles();
-
-}
+function setCategory(c){activeCategory=c;renderArticles();}
 
 function renderArticles(){
-
 const q=$("search").value.toLowerCase();
-
 const list=articles.filter(a=>
-
-(activeCategory==="All"||a.category===activeCategory)&&
-
-(`${a.title} ${a.excerpt||""} ${a.content||""}`)
-.toLowerCase().includes(q)
-
+(activeCategory==="All"||a.category===activeCategory||
+(activeCategory==="DeFi"&&a.category==="NFTs"))&&
+(`${a.title} ${a.excerpt||""} ${a.content||""}`).toLowerCase().includes(q)
 );
-
 $("articleList").innerHTML=list.length?list.map(a=>`
-
 <article class="card">
-
 <span class="tag">${escapeHTML(a.category||"Article")}</span>
-
 <h3>${escapeHTML(a.title)}</h3>
-
 <p class="muted">${escapeHTML(a.excerpt||"")}</p>
-
 <button onclick="readArticle('${a.id}')">Read Article</button>
-
-</article>
-
-`).join(""):"<p>No published articles in this category yet.</p>";
-
+</article>`).join(""):"<p>No published articles in this category yet.</p>";
 }
 
 function readArticle(id){
-
-const article=articles.find(x=>x.id===id);
-
-if(!article)return;
-
+const a=articles.find(x=>x.id===id);
+if(!a)return;
 const w=window.open("","_blank");
-
-if(!w){
-alert("Allow pop-ups to read this article.");
-return;
-}
-
-w.document.write(`
-
-<!DOCTYPE html>
-
-<html>
-
-<head>
-
+if(!w){alert("Allow pop-ups to read this article.");return;}
+w.document.write(`<!DOCTYPE html><html><head>
 <meta name="viewport" content="width=device-width">
-
-<title>${escapeHTML(article.title)}</title>
-
+<title>${escapeHTML(a.title)}</title>
 <style>
-
-body{
-max-width:760px;
-margin:40px auto;
-padding:20px;
-background:#0b1220;
-color:#edf3ff;
-font:18px/1.8 system-ui;
-}
-
+body{max-width:760px;margin:40px auto;padding:20px;background:#0b1220;color:#edf3ff;font:18px/1.8 system-ui}
 p{white-space:pre-wrap}
-
-</style>
-
-</head>
-
-<body>
-
-<span>${escapeHTML(article.category||"SholaVerse")}</span>
-
-<h1>${escapeHTML(article.title)}</h1>
-
-<p>${escapeHTML(article.content||"")}</p>
-
-<footer>SholaVerse • Learn • Explore • Grow</footer>
-
-</body>
-
-</html>
-
-`);
-
+</style></head><body>
+<span>${escapeHTML(a.category||"SholaVerse")}</span>
+<h1>${escapeHTML(a.title)}</h1>
+<p>${escapeHTML(a.content||"")}</p>
+<footer>SholaVerse • Explore Beyond Boundaries</footer>
+</body></html>`);
 w.document.close();
-
 }
 
-
-/* =====================================
-   BOOKSTORE
-===================================== */
-
+/* BOOKS */
 async function loadBooks(){
-
-const {data,error}=await db.from("books")
-.select("*")
-.eq("status","published")
-.order("created_at",{ascending:false});
-
-if(error){
-
-$("bookList").textContent="Unable to load books.";
-
-console.error(error);
-
-return;
-
-}
-
+const {data,error}=await db.from("books").select("*")
+.eq("status","published").order("created_at",{ascending:false});
+if(error){$("bookList").textContent="Unable to load books.";return;}
 books=data||[];
-
 $("bookList").innerHTML=books.length?books.map(b=>`
-
 <div class="card">
-
-${b.cover_url?`
-
-<img
-class="cover"
-src="${escapeHTML(b.cover_url)}"
-alt="Book cover"
-loading="lazy"
->
-
-`:""}
-
+${b.cover_url?`<img class="cover" src="${escapeHTML(b.cover_url)}" alt="Book cover" loading="lazy">`:""}
 <h3>${escapeHTML(b.title)}</h3>
-
 <p class="muted">${escapeHTML(b.description||"")}</p>
-
 <p>Author: ${escapeHTML(b.author||"SholaVerse")}</p>
-
 <strong>₦${Number(b.price||0).toLocaleString("en-NG")}</strong>
-
-${Number(b.price||0)===0?`
-
-<p class="muted">Free resource</p>
-
-`:`<p class="muted">Purchase option coming soon.</p>`}
-
-</div>
-
-`).join(""):"<p>Our digital library is coming soon.</p>";
-
+<p class="muted">${Number(b.price||0)===0?"Free resource":"Purchase option coming soon."}</p>
+</div>`).join(""):"<p>Our digital library is coming soon.</p>";
 }
 
-
-/* =====================================
-   NEWSLETTER
-===================================== */
-
+/* NEWSLETTER */
 $("newsletterForm").addEventListener("submit",async e=>{
-
 e.preventDefault();
-
 const email=$("newsEmail").value.trim().toLowerCase();
-
-const {error}=await db.from("newsletter_subscribers")
-.insert({email});
-
-if(error){
-
-showMessage("newsMsg",error.message,true);
-
-}else{
-
+const {error}=await db.from("newsletter_subscribers").insert({email});
+if(error)showMessage("newsMsg",error.message,true);
+else{
 showMessage("newsMsg","Thank you for subscribing!");
-
 $("newsletterForm").reset();
-
 }
-
 });
 
-
-/* =====================================
-   CONTACT
-===================================== */
-
+/* CONTACT */
 $("contactForm").addEventListener("submit",async e=>{
-
 e.preventDefault();
-
 const {error}=await db.from("contact_messages").insert({
-
 name:$("cName").value.trim(),
-
 email:$("cEmail").value.trim(),
-
 subject:$("cSubject").value.trim(),
-
 message:$("cMessage").value.trim()
-
 });
-
-if(error){
-
-showMessage("contactMsg",error.message,true);
-
-}else{
-
+if(error)showMessage("contactMsg",error.message,true);
+else{
 showMessage("contactMsg","Your message has been sent.");
-
 $("contactForm").reset();
-
 }
-
 });
 
-
-/* =====================================
-   ADMIN DASHBOARD
-===================================== */
-
-function showAdmin(){
-
-if(!isAdmin){
-
-alert("Administrator access only.");
-
-return;
-
+/* ADVERTISING */
+function advertisePackage(name){
+$("adPackage").value=name;
+go("advertise");
+}
+function advertiseType(type){
+$("adType").value=type;
+go("advertise");
 }
 
-$("adminPanel").classList.remove("hidden");
+$("advertForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const message=`
+ADVERTISING / PARTNERSHIP APPLICATION
+Company: ${$("adCompany").value}
+Contact Person: ${$("adName").value}
+Business Email: ${$("adEmail").value}
+Website: ${$("adWebsite").value}
+Service: ${$("adType").value}
+Package: ${$("adPackage").value}
+Budget: ${$("adBudget").value}
+Campaign Details:
+${$("adDetails").value}
+`;
+const {error}=await db.from("contact_messages").insert({
+name:$("adName").value.trim(),
+email:$("adEmail").value.trim(),
+subject:"Advertising Request - "+$("adCompany").value.trim(),
+message
+});
+if(error)showMessage("advertMsg",error.message,true);
+else{
+showMessage("advertMsg","Your request has been submitted. Our team will contact you.");
+$("advertForm").reset();
+}
+});
 
-adminTab("articlesAdmin");
-
-loadManage();
-
-go("adminPanel");
-
+/* SERVICES */
+function serviceRequest(service){
+$("cSubject").value="Digital Services Enquiry - "+service;
+$("cMessage").value="I am interested in your "+service+" service. Please contact me with more information.";
+$("cName").focus();
+go("contact");
 }
 
-function hideAdmin(){
-
-$("adminPanel").classList.add("hidden");
-
-}
-
+/* ADMIN */
 function adminTab(id){
-
 if(!isAdmin)return;
-
-[
-"articlesAdmin",
-"booksAdmin",
-"manageAdmin",
-"inboxAdmin"
-].forEach(x=>{
-
+["articlesAdmin","booksAdmin","manageAdmin","inboxAdmin"].forEach(x=>{
 $(x).classList.toggle("hidden",x!==id);
-
 });
-
 if(id==="manageAdmin")loadManage();
-
 if(id==="inboxAdmin")loadInbox();
-
 }
-
-
-/* =====================================
-   OWNER CONTROL CENTRE
-===================================== */
-
-function showOwner(){
-
-if(!isOwner){
-
-alert("Owner access only.");
-
-return;
-
-}
-
-$("ownerPanel").classList.remove("hidden");
-
-go("ownerPanel");
-
-}
-
-function hideOwner(){
-
-$("ownerPanel").classList.add("hidden");
-
-}
-
-
-/* =====================================
-   ARTICLE MANAGEMENT
-===================================== */
 
 $("aTitle").addEventListener("input",()=>{
-
-if(!$("articleId").value){
-
-$("aSlug").value=slugify($("aTitle").value);
-
-}
-
+if(!$("articleId").value)$("aSlug").value=slugify($("aTitle").value);
 });
 
 function resetArticle(){
-
 $("articleForm").reset();
-
 $("articleId").value="";
-
 }
 
 $("articleForm").addEventListener("submit",async e=>{
-
 e.preventDefault();
-
 if(!isAdmin||!currentUser)return;
-
 const id=$("articleId").value;
-
 const payload={
-
 title:$("aTitle").value.trim(),
-
 slug:slugify($("aSlug").value),
-
 excerpt:$("aExcerpt").value.trim(),
-
 content:$("aContent").value,
-
 category:$("aCategory").value,
-
 status:$("aStatus").value,
-
 updated_at:new Date().toISOString()
-
 };
+if(payload.status==="published"&&!id)payload.published_at=new Date().toISOString();
 
-if(payload.status==="published"){
-
-payload.published_at=new Date().toISOString();
-
-}
-
-const query=id?
-
-db.from("articles").update(payload).eq("id",id):
-
-db.from("articles").insert({
-
-...payload,
-
-author_id:currentUser.id
-
-});
-
+const query=id
+?db.from("articles").update(payload).eq("id",id)
+:db.from("articles").insert({...payload,author_id:currentUser.id});
 const {error}=await query;
-
-if(error){
-
-showMessage("aMsg",error.message,true);
-
-}else{
-
+if(error)showMessage("aMsg",error.message,true);
+else{
 showMessage("aMsg","Article saved successfully.");
-
 resetArticle();
-
 await loadArticles();
-
 await loadManage();
-
 }
-
 });
 
-
-/* =====================================
-   BOOK MANAGEMENT
-===================================== */
-
+/* BOOK ADMIN */
 $("bookForm").addEventListener("submit",async e=>{
-
 e.preventDefault();
-
 if(!isAdmin)return;
-
 const id=$("bookId").value;
-
 const payload={
-
 title:$("bTitle").value.trim(),
-
 description:$("bDescription").value.trim(),
-
 author:$("bAuthor").value.trim(),
-
 price:Number($("bPrice").value||0),
-
 cover_url:$("bCover").value.trim()||null,
-
 status:$("bStatus").value
-
 };
-
-const query=id?
-
-db.from("books").update(payload).eq("id",id):
-
-db.from("books").insert(payload);
-
+const query=id
+?db.from("books").update(payload).eq("id",id)
+:db.from("books").insert(payload);
 const {error}=await query;
-
-if(error){
-
-showMessage("bMsg",error.message,true);
-
-}else{
-
+if(error)showMessage("bMsg",error.message,true);
+else{
 showMessage("bMsg","Book saved successfully.");
-
 $("bookForm").reset();
-
 $("bookId").value="";
-
 await loadBooks();
-
 await loadManage();
-
 }
-
 });
 
-
-/* =====================================
-   CONTENT MANAGEMENT
-===================================== */
-
+/* CONTENT MANAGEMENT */
 async function loadManage(){
-
 if(!isAdmin)return;
-
 const [ar,br]=await Promise.all([
-
 db.from("articles").select("*").order("updated_at",{ascending:false}),
-
 db.from("books").select("*").order("created_at",{ascending:false})
-
 ]);
-
 let html="<h3>Articles</h3>";
-
-if(ar.error){
-
-html+=escapeHTML(ar.error.message);
-
-}else{
-
-html+=(ar.data||[]).map(a=>`
-
+if(ar.error)html+=escapeHTML(ar.error.message);
+else html+=(ar.data||[]).map(a=>`
 <div class="card">
-
 <strong>${escapeHTML(a.title)}</strong>
-
 <span class="tag">${escapeHTML(a.status)}</span>
-
 <div class="actions">
-
 <button class="secondary" onclick="editArticle('${a.id}')">Edit</button>
-
 <button class="danger" onclick="deleteItem('articles','${a.id}')">Delete</button>
-
 </div>
-
-</div>
-
-`).join("")||"No articles.";
-
-}
+</div>`).join("")||"No articles.";
 
 html+="<h3>Books</h3>";
-
-if(br.error){
-
-html+=escapeHTML(br.error.message);
-
-}else{
-
-html+=(br.data||[]).map(b=>`
-
+if(br.error)html+=escapeHTML(br.error.message);
+else html+=(br.data||[]).map(b=>`
 <div class="card">
-
 <strong>${escapeHTML(b.title)}</strong>
-
 <div class="actions">
-
 <button class="secondary" onclick="editBook('${b.id}')">Edit</button>
-
 <button class="danger" onclick="deleteItem('books','${b.id}')">Delete</button>
-
 </div>
-
-</div>
-
-`).join("")||"No books.";
-
-}
-
+</div>`).join("")||"No books.";
 $("manageList").innerHTML=html;
-
 }
 
 async function editArticle(id){
-
 if(!isAdmin)return;
-
-const {data,error}=await db.from("articles")
-.select("*").eq("id",id).single();
-
+const {data,error}=await db.from("articles").select("*").eq("id",id).single();
 if(error)return alert(error.message);
-
 adminTab("articlesAdmin");
-
 $("articleId").value=id;
-
 $("aTitle").value=data.title;
-
 $("aSlug").value=data.slug;
-
 $("aExcerpt").value=data.excerpt||"";
-
 $("aContent").value=data.content||"";
-
 $("aCategory").value=data.category||"Technology";
-
 $("aStatus").value=data.status;
-
 go("adminPanel");
-
 }
 
 async function editBook(id){
-
 if(!isAdmin)return;
-
-const {data,error}=await db.from("books")
-.select("*").eq("id",id).single();
-
+const {data,error}=await db.from("books").select("*").eq("id",id).single();
 if(error)return alert(error.message);
-
 adminTab("booksAdmin");
-
 $("bookId").value=id;
-
 $("bTitle").value=data.title;
-
 $("bDescription").value=data.description||"";
-
 $("bAuthor").value=data.author||"";
-
 $("bPrice").value=data.price||0;
-
 $("bCover").value=data.cover_url||"";
-
 $("bStatus").value=data.status;
-
 go("adminPanel");
-
 }
 
 async function deleteItem(table,id){
-
 if(!isAdmin)return;
-
 if(!confirm("Are you sure you want to delete this item?"))return;
-
 const {error}=await db.from(table).delete().eq("id",id);
-
-if(error){
-
-alert(error.message);
-
-}else{
-
+if(error)alert(error.message);
+else{
 await loadArticles();
-
 await loadBooks();
-
 await loadManage();
-
+}
 }
 
-}
-
-
-/* =====================================
-   ADMIN INBOX
-===================================== */
-
+/* INBOX */
 async function loadInbox(){
-
 if(!isAdmin)return;
-
 const [m,s]=await Promise.all([
-
-db.from("contact_messages")
-.select("*")
-.order("created_at",{ascending:false})
-.limit(100),
-
-db.from("newsletter_subscribers")
-.select("*")
-.order("subscribed_at",{ascending:false})
-.limit(200)
-
+db.from("contact_messages").select("*").order("created_at",{ascending:false}).limit(100),
+db.from("newsletter_subscribers").select("*").order("subscribed_at",{ascending:false}).limit(200)
 ]);
-
-$("messagesList").innerHTML=m.error?
-
-escapeHTML(m.error.message):
-
+$("messagesList").innerHTML=m.error?escapeHTML(m.error.message):
 (m.data||[]).map(x=>`
-
 <div class="card">
-
 <strong>${escapeHTML(x.subject)}</strong>
-
 <p>${escapeHTML(x.name)} • ${escapeHTML(x.email)}</p>
-
 <p>${escapeHTML(x.message)}</p>
+</div>`).join("")||"No messages yet.";
 
-</div>
-
-`).join("")||"No messages yet.";
-
-$("subscribersList").innerHTML=s.error?
-
-escapeHTML(s.error.message):
-
-(s.data||[]).map(x=>`
-
-<div class="card">${escapeHTML(x.email)}</div>
-
-`).join("")||"No subscribers yet.";
-
+$("subscribersList").innerHTML=s.error?escapeHTML(s.error.message):
+(s.data||[]).map(x=>`<div class="card">${escapeHTML(x.email)}</div>`).join("")||"No subscribers yet.";
 }
 
-
-/* =====================================
-   AUTH STATE
-===================================== */
-
+/* AUTH STATE */
 db.auth.onAuthStateChange((event,session)=>{
-
 if(event==="PASSWORD_RECOVERY"){
-
 $("authModal").classList.remove("hidden");
-
 $("authForm").classList.add("hidden");
-
-recoveryForm.classList.remove("hidden");
-
+$("recoveryBox").classList.remove("hidden");
 }
-
-setTimeout(()=>{
-
-checkUser(session?.user||null);
-
-},0);
-
+setTimeout(()=>checkUser(session?.user||null),0);
 });
 
-
-/* =====================================
-   START WEBSITE
-===================================== */
-
+/* START */
 async function init(){
-
 $("year").textContent=new Date().getFullYear();
-
 const {data,error}=await db.auth.getSession();
-
-if(error){
-
-console.error(error.message);
-
-}
-
+if(error)console.error(error.message);
 await checkUser(data?.session?.user||null);
-
-await Promise.all([
-
-loadArticles(),
-
-loadBooks()
-
-]);
-
+await Promise.all([loadArticles(),loadBooks()]);
 }
-
 init();
-
 </script>
-
 </body>
 </html>
