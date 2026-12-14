@@ -3,150 +3,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SholaVerse — Learn, Explore and Grow. Discover AI tools, technology, digital business and smart tutorials.">
+<meta name="description" content="SholaVerse — Learn, Explore and Grow with AI, technology, digital business and online opportunities.">
 <title>SholaVerse | Learn • Explore • Grow</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
-  --bg:#07111f;
-  --card:#101f33;
-  --blue:#2678ff;
-  --cyan:#31d6e5;
-  --text:#f5f8ff;
-  --muted:#aab8cc;
+  --bg: #07111f;
+  --panel: #101e31;
+  --panel2: #14263d;
+  --text: #f4f7fc;
+  --muted: #aab8ca;
+  --blue: #3987ff;
+  --cyan: #29d3e2;
+  --border: rgba(255,255,255,.1);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
 }
-a{text-decoration:none;color:inherit}
-button,input,textarea{font:inherit}
-.container{width:92%;max-width:1150px;margin:auto}
-header{
-  background:#09182a;
-  position:sticky;top:0;z-index:100;
-  border-bottom:1px solid #20334c;
+
+button, input, textarea, select { font: inherit; }
+
+button { cursor: pointer; }
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
 }
-.nav{
-  display:flex;justify-content:space-between;
-  align-items:center;min-height:75px;gap:15px;
+
+header {
+  background: rgba(7,17,31,.96);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
-.logo{font-size:25px;font-weight:800;color:white}
-.logo span{color:var(--cyan)}
-nav{display:flex;align-items:center;gap:20px}
-nav a{font-size:14px;color:var(--muted)}
-nav a:hover{color:var(--cyan)}
-.btn{
-  border:0;border-radius:8px;padding:11px 18px;
-  background:var(--blue);color:white;
-  cursor:pointer;font-weight:bold;
+
+.nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
 }
-.btn:hover{opacity:.85}
-.btn-outline{background:transparent;border:1px solid var(--cyan)}
-.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
-.hero{
-  padding:90px 0 75px;text-align:center;
-  background:radial-gradient(ellipse at top,#173d69,#07111f 65%);
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -.8px;
 }
-.tag{
-  display:inline-block;border:1px solid #32618c;
-  color:var(--cyan);padding:6px 15px;
-  border-radius:30px;font-size:13px;margin-bottom:20px;
+
+.logo span { color: var(--cyan); }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
-.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.1}
-.hero h1 span{color:var(--cyan)}
-.hero p{max-width:650px;margin:20px auto;color:var(--muted)}
-.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-section{padding:65px 0}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:32px}
-.section-title p{color:var(--muted)}
-.search-box{max-width:650px;margin:35px auto 0;display:flex;gap:10px}
-.search-box input{
-  flex:1;min-width:0;padding:14px;
-  background:#12243a;border:1px solid #314967;
-  border-radius:8px;color:white;outline:none;
+
+nav a {
+  color: var(--muted);
+  font-size: 14px;
 }
-.grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:20px;
+
+nav a:hover { color: var(--cyan); }
+
+.btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(110deg,var(--blue),#6457e8);
 }
-.card{
-  background:var(--card);border:1px solid #223b58;
-  border-radius:13px;padding:24px;
-  transition:.2s;
+
+.btn.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
 }
-.card:hover{transform:translateY(-4px);border-color:var(--cyan)}
-.icon{font-size:30px;margin-bottom:12px}
-.card h3{margin-bottom:8px}
-.card p{color:var(--muted);font-size:14px}
-.category{color:var(--cyan);font-size:12px;font-weight:bold}
-.article-card{display:flex;flex-direction:column;gap:10px}
-.article-card .read{color:var(--cyan);margin-top:auto;padding-top:12px}
-.article-card[hidden]{display:none}
-.empty{text-align:center;color:var(--muted);padding:25px;display:none}
-.split{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:35px;align-items:center;
+
+.btn.small { padding: 8px 13px; }
+
+.hero {
+  padding: 90px 0 75px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(57,135,255,.2),transparent 55%);
 }
-.highlight{
-  background:linear-gradient(135deg,#102d50,#123e58);
-  padding:35px;border-radius:15px;border:1px solid #285477;
+
+.badge {
+  display: inline-block;
+  color: var(--cyan);
+  background: rgba(41,211,226,.09);
+  border: 1px solid rgba(41,211,226,.25);
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 20px;
 }
-.highlight p{color:var(--muted);margin-top:10px}
-.newsletter{
-  background:linear-gradient(120deg,#123d70,#07505d);
-  border-radius:16px;padding:40px;text-align:center;
+
+.hero h1 {
+  font-size: clamp(36px,7vw,68px);
+  line-height: 1.08;
+  max-width: 850px;
+  margin: auto;
 }
-.newsletter p{color:#d2e4f3;margin:10px auto 20px}
-.newsletter form{display:flex;gap:10px;max-width:520px;margin:auto}
-.newsletter input{
-  flex:1;min-width:0;padding:13px;border:0;
-  border-radius:7px;background:white;color:#111;
+
+.hero h1 span {
+  background: linear-gradient(90deg,var(--cyan),#7e9dff);
+  -webkit-background-clip: text;
+  color: transparent;
 }
-form input,textarea{
-  width:100%;padding:13px;border:1px solid #314967;
-  border-radius:7px;background:#12243a;color:white;
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 20px auto 27px;
 }
-footer{background:#050c16;padding:45px 0 20px;border-top:1px solid #20334c}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
-footer p,footer a{color:var(--muted);font-size:14px}
-footer h3{margin-bottom:12px}
-footer a{display:block;margin:6px 0}
-.copyright{text-align:center;border-top:1px solid #20334c;margin-top:30px;padding-top:20px;color:var(--muted);font-size:13px}
-.modal{
-  display:none;position:fixed;inset:0;background:#000b;
-  z-index:200;align-items:center;justify-content:center;padding:15px;
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-.modal-box{
-  background:#102139;border:1px solid #34516f;
-  border-radius:14px;padding:28px;width:100%;max-width:420px;
+
+section { padding: 65px 0; }
+
+.section-heading {
+  margin-bottom: 25px;
 }
-.modal-box h2{margin-bottom:15px}
-.modal-box input{margin:8px 0}
-.modal-box button{width:100%;margin-top:12px}
-.close{float:right;background:none;border:0;color:white;font-size:25px;cursor:pointer}
-.modal-note{color:var(--muted);font-size:12px;margin-top:12px}
-#accountStatus{color:var(--cyan);font-size:13px}
-@media(max-width:800px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  nav{
-    display:none;position:absolute;top:75px;left:0;right:0;
-    background:#09182a;padding:20px;flex-direction:column;
-  }
-  nav.show{display:flex}
-  .menu-btn{display:block}
-  .split{grid-template-columns:1fr}
+
+.section-heading h2 {
+  font-size: 30px;
+  margin-bottom: 5px;
 }
-@media(max-width:550px){
-  .grid,.footer-grid{grid-template-columns:1fr}
-  .hero{padding:65px 0}
-  .search-box,.newsletter form{flex-direction:column}
-  .newsletter{padding:25px}
+
+.section-heading p { color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+}
+
+.category-card {
+  transition: .2s;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--blue);
+}
+
+.category-icon {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.card h3 { margin-bottom: 7px; }
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.category-card button {
+  margin-top: 15px;
+}
+
+.search-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  background: #091728;
+  border: 1px solid var(--border);
+  color: white;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--blue);
+}
+
+textarea { min-height: 130px; resize: vertical; }
+
+.article-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.article-image {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  background: linear-gradient(130deg,#153b68,#25235b);
+}
+
+.article-content { padding: 20px; }
+
+.article-category {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.article-content h3 { margin: 8px 0; }
+
+.article-content p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.article-content button { margin-top: 14px; }
+
+.form-box {
+  max-width: 650px;
+  margin: auto;
+}
+
+.form-box input,
+.form-box textarea,
+.form-box select { margin-bottom: 12px; }
+
+.form-message {
+  margin-top: 12px;
+  color: var(--cyan);
+  font-size: 14px;
+}
+
+.hidden { display: none !important; }
+
+.account-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+footer p { font-size: 13px; margin-top: 8px; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  z-index: 50;
+}
+
+.modal.show { display: flex; }
+
+.modal-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: min(430px,100%);
+  padding: 25px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-box input { margin: 10px 0; }
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.close {
+  float: right;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 24px;
+}
+
+.text-link {
+  color: var(--cyan);
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.article-modal-content {
+  white-space: pre-wrap;
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+@media(max-width:750px) {
+  .nav { flex-wrap: wrap; padding: 13px 0; }
+  nav { order: 3; width: 100%; overflow-x: auto; padding: 5px 0; }
+  nav a { white-space: nowrap; }
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .hero { padding: 65px 0; }
+}
+
+@media(max-width:480px) {
+  .grid { grid-template-columns: 1fr; }
+  .search-area { flex-direction: column; }
+  .section-heading h2 { font-size: 25px; }
 }
 </style>
 </head>
@@ -154,298 +351,692 @@ footer a{display:block;margin:6px 0}
 <body>
 
 <header>
-<div class="container nav">
-  <a class="logo" href="#">Shola<span>Verse</span></a>
-  <button class="menu-btn" onclick="toggleMenu()">☰</button>
-  <nav id="navigation">
-    <a href="#home">Home</a>
-    <a href="#categories">Categories</a>
-    <a href="#articles">Articles</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <button class="btn" onclick="openModal('loginModal')">Login</button>
-    <button class="btn btn-outline" onclick="openModal('signupModal')">Sign Up</button>
-  </nav>
-</div>
+  <div class="container nav">
+    <a class="logo" href="#home">Shola<span>Verse</span></a>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#explore">Explore</a>
+      <a href="#articles">Articles</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="btn small" id="accountButton" onclick="openAuth()">
+      Sign In
+    </button>
+  </div>
 </header>
 
 <main>
+
 <section class="hero" id="home">
-<div class="container">
-  <span class="tag">WELCOME TO SHOLAVERSE</span>
-  <h1>Learn. Explore.<br><span>Grow.</span></h1>
-  <p>Your digital destination for artificial intelligence, technology, online business and practical knowledge. Discover ideas that help you move forward.</p>
-  <div class="hero-actions">
-    <a class="btn" href="#articles">Explore Articles</a>
-    <a class="btn btn-outline" href="#categories">Discover Topics</a>
+  <div class="container">
+    <span class="badge">WELCOME TO SHOLAVERSE</span>
+
+    <h1>
+      Discover the Future.<br>
+      <span>Build Your Digital World.</span>
+    </h1>
+
+    <p>
+      Explore artificial intelligence, technology, digital business
+      and online opportunities. Learn useful skills and grow with
+      the digital world.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#explore" class="btn">Explore SholaVerse</a>
+      <a href="#articles" class="btn secondary">Read Articles</a>
+    </div>
   </div>
-  <div class="search-box">
-    <input id="searchInput" type="search" placeholder="Search AI, technology, business..." oninput="searchArticles()">
-    <button class="btn" onclick="searchArticles()">Search</button>
-  </div>
-</div>
 </section>
 
-<section id="categories">
-<div class="container">
-  <div class="section-title">
-    <h2>Explore Our Categories</h2>
-    <p>Knowledge and opportunities for a smarter future.</p>
+<section id="explore">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Explore Our Universe</h2>
+      <p>Knowledge, tools and opportunities for the digital age.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card category-card">
+        <div class="category-icon">🤖</div>
+        <h3>Artificial Intelligence</h3>
+        <p>Discover AI tools, tutorials and ways to use AI in everyday life.</p>
+        <button class="btn small" onclick="filterCategory('AI')">Explore</button>
+      </div>
+
+      <div class="card category-card">
+        <div class="category-icon">💻</div>
+        <h3>Technology</h3>
+        <p>Understand technology, software, gadgets and digital innovation.</p>
+        <button class="btn small" onclick="filterCategory('Technology')">Explore</button>
+      </div>
+
+      <div class="card category-card">
+        <div class="category-icon">📈</div>
+        <h3>Digital Business</h3>
+        <p>Learn about online businesses, digital products and entrepreneurship.</p>
+        <button class="btn small" onclick="filterCategory('Digital Business')">Explore</button>
+      </div>
+
+      <div class="card category-card">
+        <div class="category-icon">🌍</div>
+        <h3>Online Opportunities</h3>
+        <p>Discover remote work, online skills and legitimate opportunities.</p>
+        <button class="btn small" onclick="filterCategory('Online Opportunities')">Explore</button>
+      </div>
+
+      <div class="card category-card">
+        <div class="category-icon">🎓</div>
+        <h3>Smart Tutorials</h3>
+        <p>Step-by-step guides to help you understand and use digital tools.</p>
+        <button class="btn small" onclick="filterCategory('Smart Tutorials')">Explore</button>
+      </div>
+
+      <div class="card category-card">
+        <div class="category-icon">🚀</div>
+        <h3>Future Trends</h3>
+        <p>Stay informed about emerging ideas and the future of technology.</p>
+        <button class="btn small" onclick="filterCategory('Future Trends')">Explore</button>
+      </div>
+    </div>
   </div>
-  <div class="grid">
-    <a class="card" href="#articles" onclick="filterCategory('AI Tools')">
-      <div class="icon">🤖</div><h3>AI Tools</h3>
-      <p>Discover artificial intelligence tools and learn how to use them.</p>
-    </a>
-    <a class="card" href="#articles" onclick="filterCategory('Technology')">
-      <div class="icon">💻</div><h3>Technology</h3>
-      <p>Explore innovations, digital trends and useful tech knowledge.</p>
-    </a>
-    <a class="card" href="#articles" onclick="filterCategory('Digital Business')">
-      <div class="icon">📈</div><h3>Digital Business</h3>
-      <p>Learn about entrepreneurship and building online businesses.</p>
-    </a>
-    <a class="card" href="#articles" onclick="filterCategory('Online Opportunities')">
-      <div class="icon">🌍</div><h3>Online Opportunities</h3>
-      <p>Explore legitimate digital work and income opportunities.</p>
-    </a>
-    <a class="card" href="#articles" onclick="filterCategory('Smart Tutorials')">
-      <div class="icon">🎓</div><h3>Smart Tutorials</h3>
-      <p>Follow practical guides and step-by-step lessons.</p>
-    </a>
-    <a class="card" href="#articles" onclick="filterCategory('All')">
-      <div class="icon">✨</div><h3>Explore Everything</h3>
-      <p>Browse all our topics and discover something new.</p>
-    </a>
-  </div>
-</div>
 </section>
 
 <section id="articles">
-<div class="container">
-  <div class="section-title">
-    <h2>Latest Articles</h2>
-    <p>Ideas, guides and knowledge from SholaVerse.</p>
-  </div>
-  <div class="hero-actions" style="margin-bottom:25px">
-    <button class="btn btn-outline" onclick="filterCategory('All')">All</button>
-    <button class="btn btn-outline" onclick="filterCategory('AI Tools')">AI</button>
-    <button class="btn btn-outline" onclick="filterCategory('Technology')">Technology</button>
-    <button class="btn btn-outline" onclick="filterCategory('Digital Business')">Business</button>
-  </div>
-  <div class="grid" id="articleGrid">
-    <article class="card article-card" data-category="AI Tools">
-      <span class="category">AI TOOLS</span>
-      <h3>7 AI Tools That Can Change Your Life in 2027</h3>
-      <p>Discover useful AI tools for learning, creativity, productivity and business.</p>
-      <span class="read">Coming soon →</span>
-    </article>
-    <article class="card article-card" data-category="Technology">
-      <span class="category">TECHNOLOGY</span>
-      <h3>How Artificial Intelligence Is Changing the World</h3>
-      <p>Understand how AI is influencing modern technology and everyday life.</p>
-      <span class="read">Coming soon →</span>
-    </article>
-    <article class="card article-card" data-category="Digital Business">
-      <span class="category">DIGITAL BUSINESS</span>
-      <h3>How to Start Building an Online Business</h3>
-      <p>Explore the foundations of starting and growing a digital business.</p>
-      <span class="read">Coming soon →</span>
-    </article>
-    <article class="card article-card" data-category="Online Opportunities">
-      <span class="category">ONLINE OPPORTUNITIES</span>
-      <h3>Legitimate Ways to Work Online</h3>
-      <p>Learn how to identify genuine online work opportunities and avoid scams.</p>
-      <span class="read">Coming soon →</span>
-    </article>
-    <article class="card article-card" data-category="Smart Tutorials">
-      <span class="category">SMART TUTORIALS</span>
-      <h3>Beginner's Guide to Using AI Assistants</h3>
-      <p>Learn how to get better results from AI assistants with clear instructions.</p>
-      <span class="read">Coming soon →</span>
-    </article>
-    <article class="card article-card" data-category="Technology">
-      <span class="category">TECHNOLOGY</span>
-      <h3>Technology Skills Worth Learning</h3>
-      <p>Explore digital skills that can help you prepare for the future.</p>
-      <span class="read">Coming soon →</span>
-    </article>
-  </div>
-  <p class="empty" id="noResults">No matching articles found.</p>
-</div>
-</section>
+  <div class="container">
+    <div class="section-heading">
+      <h2>Latest Articles</h2>
+      <p>Ideas and information worth exploring.</p>
+    </div>
 
-<section id="trending">
-<div class="container">
-  <div class="section-title">
-    <h2>Trending Topics</h2>
-    <p>Topics we plan to explore on SholaVerse.</p>
-  </div>
-  <div class="grid">
-    <div class="card"><div class="icon">🧠</div><h3>Artificial Intelligence</h3><p>AI tools, assistants and automation.</p></div>
-    <div class="card"><div class="icon">🚀</div><h3>Future Technology</h3><p>Innovations shaping tomorrow.</p></div>
-    <div class="card"><div class="icon">💡</div><h3>Digital Skills</h3><p>Skills for learning and business.</p></div>
-  </div>
-</div>
-</section>
+    <div class="search-area">
+      <input id="searchInput" type="search" placeholder="Search articles...">
+      <button class="btn" onclick="searchArticles()">Search</button>
+      <button class="btn secondary" onclick="loadArticles()">All Articles</button>
+    </div>
 
-<section id="about">
-<div class="container split">
-  <div>
-    <span class="tag">ABOUT SHOLAVERSE</span>
-    <h2 style="font-size:34px">Knowledge opens new possibilities.</h2>
-    <p style="color:var(--muted);margin-top:15px">
-      SholaVerse is a digital learning and information platform focused on artificial intelligence, technology, digital business, online opportunities and practical tutorials.
-    </p>
-    <p style="color:var(--cyan);margin-top:18px;font-weight:bold">LEARN • EXPLORE • GROW</p>
+    <div id="articleGrid" class="grid">
+      <div class="card"><p>Loading articles...</p></div>
+    </div>
+
+    <p id="articleMessage" class="form-message"></p>
   </div>
-  <div class="highlight">
-    <h2>Our Mission</h2>
-    <p>To make useful digital knowledge easier to discover and understand, helping people explore ideas, develop skills and grow with technology.</p>
-  </div>
-</div>
 </section>
 
 <section id="newsletter">
-<div class="container">
-  <div class="newsletter">
-    <h2>Stay Connected With SholaVerse</h2>
-    <p>Get updates about new articles, technology and digital opportunities.</p>
-    <form onsubmit="subscribe(event)">
-      <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
-      <button class="btn" type="submit">Subscribe</button>
-    </form>
-    <p id="newsletterMessage" style="font-size:13px"></p>
+  <div class="container">
+    <div class="card form-box">
+      <div class="section-heading">
+        <h2>Join the SholaVerse Community</h2>
+        <p>Subscribe to receive updates, tutorials and useful information.</p>
+      </div>
+
+      <form id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Your email address" required>
+        <button class="btn" type="submit">Subscribe Now</button>
+      </form>
+
+      <p id="newsletterMessage" class="form-message"></p>
+    </div>
   </div>
-</div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-heading">
+      <h2>About SholaVerse</h2>
+    </div>
+
+    <div class="card">
+      <p>
+        SholaVerse is a digital knowledge platform created to help people
+        learn, explore and grow. We cover artificial intelligence,
+        technology, digital business, online opportunities and practical
+        tutorials.
+      </p>
+      <br>
+      <h3>Our Mission</h3>
+      <p>To make useful digital knowledge easier to discover and understand.</p>
+      <br>
+      <h3>Our Motto</h3>
+      <p>LEARN • EXPLORE • GROW</p>
+    </div>
+  </div>
 </section>
 
 <section id="contact">
-<div class="container">
-  <div class="section-title">
-    <h2>Contact Us</h2>
-    <p>Have a question or business enquiry? We'd love to hear from you.</p>
+  <div class="container">
+    <div class="form-box">
+      <div class="section-heading">
+        <h2>Contact Us</h2>
+        <p>Have a question, suggestion or business enquiry? Send us a message.</p>
+      </div>
+
+      <form id="contactForm">
+        <input id="contactName" type="text" placeholder="Your name" required>
+        <input id="contactEmail" type="email" placeholder="Your email" required>
+        <input id="contactSubject" type="text" placeholder="Subject" required>
+        <textarea id="contactMessage" placeholder="Write your message..." required></textarea>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+
+      <p id="contactStatus" class="form-message"></p>
+    </div>
   </div>
-  <div class="highlight" style="max-width:600px;margin:auto">
-    <p>For enquiries, collaborations and suggestions, contact the SholaVerse team.</p>
-    <p style="margin-top:15px">Email: <a href="mailto:hello@sholaverse.com" style="color:var(--cyan)">hello@sholaverse.com</a></p>
-    <p class="modal-note">Replace this sample email with your actual business email before publishing contact information.</p>
-  </div>
-</div>
 </section>
+
+<section id="accountArea" class="hidden">
+  <div class="container">
+    <div class="card">
+      <h2>Your Account</h2>
+      <p id="accountEmail"></p>
+      <br>
+      <button class="btn secondary" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+</section>
+
+<section id="adminArea" class="hidden">
+  <div class="container">
+    <div class="card form-box">
+      <div class="section-heading">
+        <h2>Admin Dashboard</h2>
+        <p>Publish a new article on SholaVerse.</p>
+      </div>
+
+      <form id="articleForm">
+        <input id="articleTitle" placeholder="Article title" required>
+        <input id="articleSlug" placeholder="Article URL slug (e.g. best-ai-tools)" required>
+
+        <select id="articleCategory" required>
+          <option value="">Choose category</option>
+          <option>AI</option>
+          <option>Technology</option>
+          <option>Digital Business</option>
+          <option>Online Opportunities</option>
+          <option>Smart Tutorials</option>
+          <option>Future Trends</option>
+        </select>
+
+        <input id="articleImage" placeholder="Cover image URL (optional)">
+        <textarea id="articleExcerpt" placeholder="Short article description" required></textarea>
+        <textarea id="articleContent" placeholder="Full article content" required></textarea>
+
+        <button class="btn" type="submit">Publish Article</button>
+      </form>
+
+      <p id="adminMessage" class="form-message"></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
-<div class="container">
-  <div class="footer-grid">
-    <div>
-      <a class="logo" href="#">Shola<span>Verse</span></a>
-      <p style="margin-top:12px">Learn • Explore • Grow. Discover the digital world with us.</p>
-    </div>
-    <div>
-      <h3>Explore</h3>
-      <a href="#categories">Categories</a>
-      <a href="#articles">Articles</a>
-      <a href="#about">About Us</a>
-    </div>
-    <div>
-      <h3>Information</h3>
-      <a href="#contact">Contact</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="#" onclick="openModal('loginModal');return false">My Account</a>
-    </div>
+  <div class="container">
+    <a class="logo" href="#home">Shola<span>Verse</span></a>
+    <p>LEARN • EXPLORE • GROW</p>
+    <p>© <span id="year"></span> SholaVerse. All rights reserved.</p>
   </div>
-  <div class="copyright">© <span id="year"></span> SholaVerse. All rights reserved.</div>
-</div>
 </footer>
 
-<!-- LOGIN -->
-<div class="modal" id="loginModal">
+<!-- AUTHENTICATION MODAL -->
+
+<div class="modal" id="authModal">
   <div class="modal-box">
-    <button class="close" onclick="closeModal('loginModal')">×</button>
-    <h2>Welcome Back</h2>
-    <p id="accountStatus">Login to your SholaVerse account.</p>
-    <form onsubmit="loginUser(event)">
-      <input type="email" id="loginEmail" placeholder="Email address" required>
-      <input type="password" id="loginPassword" placeholder="Password" required>
-      <button class="btn" type="submit">Login</button>
+    <button class="close" onclick="closeAuth()">×</button>
+    <h2 id="authTitle">Welcome Back</h2>
+    <p id="authDescription" style="color:var(--muted);font-size:14px;">
+      Sign in to your SholaVerse account.
+    </p>
+
+    <form id="authForm">
+      <input type="email" id="authEmail" placeholder="Email address" required>
+      <input type="password" id="authPassword" placeholder="Password" required minlength="6">
+      <button class="btn" type="submit" id="authSubmit">Sign In</button>
     </form>
-    <button class="btn btn-outline" onclick="resetPassword()">Forgot Password?</button>
-    <p class="modal-note">New here? <a href="#" onclick="switchModal('loginModal','signupModal')" style="color:var(--cyan)">Create an account</a></p>
+
+    <p id="authMessage" class="form-message"></p>
+
+    <div class="modal-actions">
+      <button class="btn secondary small" onclick="setAuthMode('login')">Sign In</button>
+      <button class="btn secondary small" onclick="setAuthMode('signup')">Create Account</button>
+    </div>
+
+    <span class="text-link" onclick="resetPassword()">Forgot your password?</span>
   </div>
 </div>
 
-<!-- SIGN UP -->
-<div class="modal" id="signupModal">
+<!-- ARTICLE MODAL -->
+
+<div class="modal" id="articleModal">
   <div class="modal-box">
-    <button class="close" onclick="closeModal('signupModal')">×</button>
-    <h2>Create Your Account</h2>
-    <form onsubmit="signupUser(event)">
-      <input type="text" id="signupName" placeholder="Your name" required>
-      <input type="email" id="signupEmail" placeholder="Email address" required>
-      <input type="password" id="signupPassword" placeholder="Create password (at least 6 characters)" minlength="6" required>
-      <button class="btn" type="submit">Create Account</button>
-    </form>
-    <p class="modal-note">Already registered? <a href="#" onclick="switchModal('signupModal','loginModal')" style="color:var(--cyan)">Login</a></p>
+    <button class="close" onclick="closeArticle()">×</button>
+    <h2 id="modalArticleTitle"></h2>
+    <p id="modalArticleCategory" class="article-category"></p>
+    <div id="modalArticleContent" class="article-modal-content"></div>
   </div>
 </div>
 
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
+// ========================================
+// SHOLAVERSE SUPABASE CONNECTION
+// ========================================
 
-function toggleMenu(){
-  document.getElementById("navigation").classList.toggle("show");
-}
-function openModal(id){
-  document.getElementById(id).style.display="flex";
-}
-function closeModal(id){
-  document.getElementById(id).style.display="none";
-}
-function switchModal(oldId,newId){
-  closeModal(oldId);openModal(newId);
-}
-function searchArticles(){
-  const query=document.getElementById("searchInput").value.toLowerCase();
-  let visible=0;
-  document.querySelectorAll(".article-card").forEach(card=>{
-    const match=card.innerText.toLowerCase().includes(query);
-    card.hidden=!match;
-    if(match)visible++;
-  });
-  document.getElementById("noResults").style.display=visible?"none":"block";
-  document.getElementById("articles").scrollIntoView({behavior:"smooth"});
-}
-function filterCategory(category){
-  document.getElementById("searchInput").value="";
-  let visible=0;
-  document.querySelectorAll(".article-card").forEach(card=>{
-    const match=category==="All"||card.dataset.category===category;
-    card.hidden=!match;
-    if(match)visible++;
-  });
-  document.getElementById("noResults").style.display=visible?"none":"block";
-}
-function subscribe(event){
-  event.preventDefault();
-  document.getElementById("newsletterMessage").textContent=
-  "Thanks for your interest! Newsletter registration will be activated soon.";
-  document.getElementById("newsletterEmail").value="";
+const SUPABASE_URL = "https://pnhamojoewrxhymnxfli.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_gpI1OttRhJcLgbjxuG13yw_9X9W6s8G";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ========================================
+// GENERAL FUNCTIONS
+// ========================================
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+let allArticles = [];
+let currentUser = null;
+let authMode = "login";
+
+function showMessage(id, message) {
+  document.getElementById(id).textContent = message;
 }
 
-// Authentication is activated after Supabase is connected.
-function loginUser(event){
-  event.preventDefault();
-  alert("Account login is not activated yet. Supabase setup is required.");
+function slugify(value) {
+  return value.toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
-function signupUser(event){
-  event.preventDefault();
-  alert("Account registration is not activated yet. Supabase setup is required.");
+
+// ========================================
+// AUTHENTICATION
+// ========================================
+
+function openAuth() {
+  document.getElementById("authModal").classList.add("show");
+  setAuthMode("login");
 }
-function resetPassword(){
-  alert("Password recovery will be available after Supabase is connected.");
+
+function closeAuth() {
+  document.getElementById("authModal").classList.remove("show");
 }
+
+function setAuthMode(mode) {
+  authMode = mode;
+
+  document.getElementById("authTitle").textContent =
+    mode === "signup" ? "Create Your Account" : "Welcome Back";
+
+  document.getElementById("authDescription").textContent =
+    mode === "signup"
+      ? "Join the SholaVerse community."
+      : "Sign in to your SholaVerse account.";
+
+  document.getElementById("authSubmit").textContent =
+    mode === "signup" ? "Create Account" : "Sign In";
+
+  document.getElementById("authPassword").classList.remove("hidden");
+  showMessage("authMessage", "");
+}
+
+document.getElementById("authForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+
+  const button = document.getElementById("authSubmit");
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try {
+    let result;
+
+    if (authMode === "signup") {
+      result = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: window.location.origin + window.location.pathname
+        }
+      });
+    } else {
+      result = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+    }
+
+    if (result.error) throw result.error;
+
+    if (authMode === "signup") {
+      if (result.data.session) {
+        showMessage("authMessage", "Account created successfully!");
+      } else {
+        showMessage("authMessage", "Account created! Check your email to confirm your account.");
+      }
+    } else {
+      showMessage("authMessage", "Login successful!");
+      closeAuth();
+      await updateAccount();
+    }
+
+  } catch (error) {
+    showMessage("authMessage", error.message || "Something went wrong.");
+  } finally {
+    button.disabled = false;
+    button.textContent = authMode === "signup" ? "Create Account" : "Sign In";
+  }
+});
+
+async function resetPassword() {
+  const email = document.getElementById("authEmail").value.trim();
+
+  if (!email) {
+    showMessage("authMessage", "Enter your email address first.");
+    return;
+  }
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+
+  showMessage(
+    "authMessage",
+    error ? error.message : "Password reset instructions sent. Check your email."
+  );
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await updateAccount();
+}
+
+async function updateAccount() {
+  const { data } = await db.auth.getUser();
+  currentUser = data.user;
+
+  const button = document.getElementById("accountButton");
+  const accountArea = document.getElementById("accountArea");
+  const adminArea = document.getElementById("adminArea");
+
+  if (currentUser) {
+    button.textContent = "My Account";
+    button.onclick = () => {
+      document.getElementById("accountArea").scrollIntoView();
+    };
+
+    accountArea.classList.remove("hidden");
+    document.getElementById("accountEmail").textContent = currentUser.email;
+
+    // Admin access must be assigned securely in Supabase.
+    const isAdmin = currentUser.app_metadata &&
+      currentUser.app_metadata.role === "admin";
+
+    adminArea.classList.toggle("hidden", !isAdmin);
+
+  } else {
+    button.textContent = "Sign In";
+    button.onclick = openAuth;
+    accountArea.classList.add("hidden");
+    adminArea.classList.add("hidden");
+  }
+}
+
+db.auth.onAuthStateChange(async function(event, session) {
+  currentUser = session ? session.user : null;
+  await updateAccount();
+});
+
+// ========================================
+// LOAD ARTICLES FROM SUPABASE
+// ========================================
+
+async function loadArticles() {
+  const grid = document.getElementById("articleGrid");
+  grid.innerHTML = '<div class="card"><p>Loading articles...</p></div>';
+
+  const { data, error } = await db
+    .from("articles")
+    .select("id,title,slug,excerpt,content,cover_image,category,published_at")
+    .eq("status", "published")
+    .order("published_at", { ascending: false });
+
+  if (error) {
+    grid.innerHTML = '<div class="card"><p>Unable to load articles right now.</p></div>';
+    showMessage("articleMessage", error.message);
+    return;
+  }
+
+  allArticles = data || [];
+  displayArticles(allArticles);
+}
+
+function displayArticles(articles) {
+  const grid = document.getElementById("articleGrid");
+
+  if (!articles.length) {
+    grid.innerHTML = '<div class="card"><p>No articles available yet. Check back soon!</p></div>';
+    return;
+  }
+
+  grid.innerHTML = "";
+
+  articles.forEach(article => {
+    const card = document.createElement("article");
+    card.className = "card article-card";
+
+    const image = document.createElement("div");
+    image.className = "article-image";
+
+    if (article.cover_image) {
+      const img = document.createElement("img");
+      img.src = article.cover_image;
+      img.alt = article.title;
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.objectFit = "cover";
+      image.appendChild(img);
+    } else {
+      image.textContent = "🌐";
+    }
+
+    const content = document.createElement("div");
+    content.className = "article-content";
+
+    const category = document.createElement("span");
+    category.className = "article-category";
+    category.textContent = article.category || "General";
+
+    const title = document.createElement("h3");
+    title.textContent = article.title;
+
+    const excerpt = document.createElement("p");
+    excerpt.textContent = article.excerpt || "";
+
+    const button = document.createElement("button");
+    button.className = "btn small";
+    button.textContent = "Read Article";
+    button.addEventListener("click", () => openArticle(article));
+
+    content.append(category, title, excerpt, button);
+    card.append(image, content);
+    grid.appendChild(card);
+  });
+}
+
+function searchArticles() {
+  const term = document.getElementById("searchInput").value.toLowerCase().trim();
+
+  const filtered = allArticles.filter(article =>
+    (article.title || "").toLowerCase().includes(term) ||
+    (article.excerpt || "").toLowerCase().includes(term) ||
+    (article.category || "").toLowerCase().includes(term)
+  );
+
+  displayArticles(filtered);
+}
+
+function filterCategory(category) {
+  document.getElementById("articles").scrollIntoView();
+
+  const filtered = allArticles.filter(article =>
+    (article.category || "").toLowerCase() === category.toLowerCase()
+  );
+
+  displayArticles(filtered);
+}
+
+function openArticle(article) {
+  document.getElementById("modalArticleTitle").textContent = article.title;
+  document.getElementById("modalArticleCategory").textContent = article.category || "General";
+  document.getElementById("modalArticleContent").textContent = article.content || article.excerpt || "";
+  document.getElementById("articleModal").classList.add("show");
+}
+
+function closeArticle() {
+  document.getElementById("articleModal").classList.remove("show");
+}
+
+// ========================================
+// NEWSLETTER SUBSCRIPTION
+// ========================================
+
+document.getElementById("newsletterForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("newsletterEmail").value.trim().toLowerCase();
+  const button = this.querySelector("button");
+
+  button.disabled = true;
+  button.textContent = "Subscribing...";
+
+  try {
+    const { error } = await db
+      .from("newsletter_subscribers")
+      .insert([{ email }]);
+
+    if (error) {
+      if (error.code === "23505") {
+        showMessage("newsletterMessage", "This email is already subscribed.");
+      } else {
+        throw error;
+      }
+    } else {
+      showMessage("newsletterMessage", "Thank you! You are now subscribed.");
+      this.reset();
+    }
+
+  } catch (error) {
+    showMessage("newsletterMessage", error.message || "Subscription failed. Please try again.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Subscribe Now";
+  }
+});
+
+// ========================================
+// CONTACT FORM
+// ========================================
+
+document.getElementById("contactForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = this.querySelector("button");
+  button.disabled = true;
+  button.textContent = "Sending...";
+
+  try {
+    const messageData = {
+      name: document.getElementById("contactName").value.trim(),
+      email: document.getElementById("contactEmail").value.trim(),
+      subject: document.getElementById("contactSubject").value.trim(),
+      message: document.getElementById("contactMessage").value.trim()
+    };
+
+    const { error } = await db
+      .from("contact_messages")
+      .insert([messageData]);
+
+    if (error) throw error;
+
+    showMessage("contactStatus", "Your message has been received. Thank you!");
+    this.reset();
+
+  } catch (error) {
+    showMessage("contactStatus", error.message || "Message could not be sent.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Send Message";
+  }
+});
+
+// ========================================
+// ADMIN ARTICLE PUBLISHING
+// ========================================
+
+document.getElementById("articleForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  if (!currentUser || currentUser.app_metadata?.role !== "admin") {
+    showMessage("adminMessage", "You do not have permission to publish articles.");
+    return;
+  }
+
+  const button = this.querySelector("button");
+  button.disabled = true;
+  button.textContent = "Publishing...";
+
+  try {
+    const title = document.getElementById("articleTitle").value.trim();
+
+    const article = {
+      title,
+      slug: slugify(document.getElementById("articleSlug").value),
+      category: document.getElementById("articleCategory").value,
+      cover_image: document.getElementById("articleImage").value.trim() || null,
+      excerpt: document.getElementById("articleExcerpt").value.trim(),
+      content: document.getElementById("articleContent").value.trim(),
+      author_id: currentUser.id,
+      status: "published",
+      published_at: new Date().toISOString()
+    };
+
+    const { error } = await db.from("articles").insert([article]);
+
+    if (error) throw error;
+
+    showMessage("adminMessage", "Your article has been published!");
+    this.reset();
+    await loadArticles();
+
+  } catch (error) {
+    showMessage("adminMessage", error.message || "Article could not be published.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Publish Article";
+  }
+});
+
+// ========================================
+// START WEBSITE
+// ========================================
+
+loadArticles();
+updateAccount();
+
 </script>
+
 </body>
 </html>
