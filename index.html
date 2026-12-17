@@ -83,294 +83,93 @@
  </div>
  <form class="panel" id="adForm">
   <div class="grid two">
-      <div class="field">
-    <label for="adCompany">Company / Brand name</label>
-    <input id="adCompany" name="company" required maxlength="150" placeholder="Your company name">
-   </div>
-   <div class="field">
-    <label for="adEmail">Business email</label>
-    <input id="adEmail" name="email" type="email" required placeholder="you@example.com">
-   </div>
-   <div class="field">
-    <label for="adPackage">Partnership interest</label>
-    <select id="adPackage" name="package">
-     <option value="Starter">Starter</option>
-     <option value="Growth">Growth</option>
-     <option value="Premium">Premium</option>
-     <option value="Custom">Custom partnership</option>
-     <option value="Sponsored content">Sponsored content</option>
-    </select>
-   </div>
-   <div class="field">
-    <label for="adBudget">Estimated budget</label>
-    <input id="adBudget" name="budget" placeholder="Optional">
-   </div>
+   <div class="field"><label>Business / brand name</label><input id="adBrand" required maxlength="160"></div>
+   <div class="field"><label>Contact person</label><input id="adPerson" required maxlength="120"></div>
+   <div class="field"><label>Email address</label><input id="adEmail" type="email" required maxlength="254"></div>
+   <div class="field"><label>Website (optional)</label><input id="adWebsite" type="url" placeholder="https://"></div>
+   <div class="field"><label>Preferred package</label><select id="adPackage"><option>Starter</option><option>Growth</option><option>Premium</option><option>Custom partnership</option></select></div>
+   <div class="field"><label>Estimated budget</label><input id="adBudget" maxlength="80" placeholder="Optional"></div>
   </div>
-  <div class="field">
-   <label for="adMessage">Tell us about your campaign</label>
-   <textarea id="adMessage" name="message" required placeholder="Describe your advertising goals..."></textarea>
-  </div>
-  <button type="submit">Send advertising enquiry</button>
-  <div id="adMessageStatus" aria-live="polite"></div>
+  <div class="field"><label>Campaign details</label><textarea id="adDetails" required maxlength="4000"></textarea></div>
+  <button>Submit advertising enquiry</button><div id="adMsg" aria-live="polite"></div>
  </form>
 </div></section>
+<section class="section" id="about"><div class="container grid two">
+ <div><span class="eyebrow">About SholaVerse</span><h2>Learn. Explore. Grow.</h2><p class="muted">SholaVerse is an independent digital knowledge platform covering AI, technology, Web3, blockchain, crypto, DeFi, NFTs, airdrops, digital business, online income, tutorials and digital opportunities.</p><p class="muted">Our aim is to make useful digital knowledge easier to discover and apply. Content is educational and should not be treated as financial, investment, legal or other professional advice.</p></div>
+ <div class="panel"><h3>Stay connected</h3><p class="muted">Follow our video content and subscribe for new resources.</p><div class="actions"><a class="btn" href="https://www.youtube.com/@SHOLAVERSETV" target="_blank" rel="noopener">SholaVerse on YouTube ↗</a></div><form id="newsletterForm"><div class="field"><label for="newsletterEmail">Email address</label><input id="newsletterEmail" type="email" required placeholder="you@example.com"></div><button>Subscribe</button><div id="newsletterMsg" aria-live="polite"></div></form></div>
+</div></section>
+<section class="section" id="contact"><div class="container grid two">
+ <div><span class="eyebrow">Get in touch</span><h2>Contact SholaVerse</h2><p class="muted">Send questions, feedback, advertising requests or partnership enquiries.</p><p><a href="https://www.youtube.com/@SHOLAVERSETV" target="_blank" rel="noopener">YouTube: @SHOLAVERSETV</a></p></div>
+ <form class="panel" id="contactForm"><div class="field"><label for="contactName">Name</label><input id="contactName" required maxlength="100"></div><div class="field"><label for="contactEmail">Email</label><input id="contactEmail" type="email" required maxlength="254"></div><div class="field"><label for="contactSubject">Subject</label><input id="contactSubject" required maxlength="180"></div><div class="field"><label for="contactMessage">Message</label><textarea id="contactMessage" required maxlength="5000"></textarea></div><button>Send message</button><div id="contactMsg" aria-live="polite"></div></form>
+</div></section>
+<section class="section" id="dashboardPanel" hidden><div class="container panel">
+ <div class="sectionhead"><div><span class="eyebrow">Your account</span><h2>My Dashboard</h2><p>Manage your SholaVerse account and view available account activity.</p></div><button class="secondary" id="dashboardSignOut">Log out</button></div>
+ <div class="grid two"><article class="card"><h3>Account details</h3><p id="dashboardEmail" class="muted"></p><p class="small muted">Your account is connected securely through Supabase authentication.</p></article><article class="card"><h3>Learning library</h3><p>Browse published books, articles and courses. Paid downloads and course enrolment will appear here after secure payment and delivery integration is deployed.</p><a class="btn secondary" href="#library">Browse books</a></article></div>
+ <h3 style="margin-top:24px">My orders</h3><div id="myOrders" class="grid"><p class="muted">Sign in to view account activity.</p></div>
+</div></section>
 
-<section class="section" id="about"><div class="container">
- <div class="sectionhead">
-  <div><span class="eyebrow">About SholaVerse</span>
-   <h2>A world of digital knowledge.</h2>
-   <p>Learn, discover and grow in the digital economy.</p>
-  </div>
- </div>
+<section class="section" id="adminPanel" hidden><div class="container panel adminbox">
+ <div class="sectionhead"><div><span class="eyebrow">Private control centre</span><h2>SholaVerse Admin</h2><p>Visible only to an authenticated account with the admin role enforced by Supabase Row Level Security.</p></div><button class="secondary" id="closeAdmin">Close</button></div>
+ <div class="tabs"><button data-admin-tab="article">Write article</button><button class="secondary" data-admin-tab="book">Add book</button><button class="secondary" data-admin-tab="course">Add course</button><button class="secondary" data-admin-tab="manage">Manage content</button><button class="secondary" data-admin-tab="inbox">Inbox</button><button class="secondary" data-admin-tab="ads">Ad enquiries</button></div>
+ <div id="adminArticle"><form id="articleForm">
+  <input type="hidden" id="editArticleId"><div class="field"><label>Article title</label><input id="aTitle" required maxlength="180"></div>
+  <div class="field"><label>URL slug</label><input id="aSlug" required maxlength="180"></div>
+  <div class="field"><label>Category</label><select id="aCategory"></select></div>
+  <div class="field"><label>Excerpt</label><textarea id="aExcerpt" maxlength="500"></textarea></div>
+  <div class="field"><label>Full article</label><textarea id="aContent" required style="min-height:240px"></textarea></div>
+  <div class="field"><label>Status</label><select id="aStatus"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+    <div class="field"><label>Status</label><select id="aStatus"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+  <button>Save article</button><button class="secondary" type="button" id="clearArticle">Clear</button><div id="articleAdminMsg"></div>
+ </form></div>
+ <div id="adminBook" class="hidden"><form id="bookForm">
+  <input type="hidden" id="editBookId"><div class="field"><label>Book title</label><input id="bTitle" required maxlength="180"></div>
+  <div class="field"><label>Description</label><textarea id="bDescription" required maxlength="2000"></textarea></div>
+  <div class="field"><label>Cover image URL</label><input id="bCover" type="url" placeholder="https://..."></div>
+  <div class="field"><label>Access type</label><select id="bFree"><option value="false">Paid book</option><option value="true">Free book</option></select></div>
+  <div class="field"><label>Individual price (NGN)</label><input id="bPrice" type="number" min="0" step="1" value="0"></div>
+  <div class="field"><label>Publication status</label><select id="bStatus"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+  <button>Save book listing</button><div id="bookAdminMsg"></div>
+ </form><p class="small muted">The catalogue preserves each book's own free/paid setting and price. Payment and protected file delivery are not active in this phase.</p></div>
+  
+ <div id="adminCourse" class="hidden"><form id="courseForm">
+  <input type="hidden" id="editCourseId">
+  <div class="field"><label>Course title</label><input id="cTitle" required maxlength="180"></div>
+  <div class="field"><label>Category</label><select id="cCategory"></select></div>
+  <div class="field"><label>Description</label><textarea id="cDescription" required maxlength="2000"></textarea></div>
+  <div class="grid two"><div class="field"><label>Price</label><input id="cPrice" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label>Currency</label><select id="cCurrency"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></div></div>
+  <div class="field"><label>Publication status</label><select id="cStatus"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+  <button>Save course</button><div id="courseAdminMsg"></div>
+ </form><p class="small muted">Publishing a course listing does not activate paid checkout or course enrolment. Connect secure payments before collecting course fees.</p></div>
+<div id="adminManage" class="hidden"><div id="manageList"></div></div>
+ <div id="adminInbox" class="hidden"><h3>Contact messages</h3><div id="messageList"></div><h3>Newsletter subscribers</h3><div id="subscriberList"></div></div><div id="adminAds" class="hidden"><h3>Advertising enquiries</h3><div id="adList"></div></div>
+</div></section>
+
+<section class="section" id="ownerPanel" hidden><div class="container panel adminbox">
+ <div class="sectionhead"><div><span class="eyebrow">Exclusive ownership control</span><h2>SholaVerse Owner</h2><p>Private owner-only overview. Only the account assigned the owner role by secure SQL can access this area.</p></div><button class="secondary" id="closeOwner">Close</button></div>
  <div class="grid two">
-  <article class="card">
-   <span class="feature">✦</span>
-   <h3>Our mission</h3>
-   <p>To make useful digital knowledge, technology education and practical opportunities easier to discover and understand.</p>
-  </article>
-  <article class="card">
-   <span class="feature">◎</span>
-   <h3>Our vision</h3>
-   <p>To grow into a global digital platform for learning, innovation, digital products and business opportunities.</p>
-  </article>
- </div>
- <div class="card" style="margin-top:18px">
-  <h3>Follow SholaVerse</h3>
-  <p>Watch our videos and follow our educational content.</p>
-  <a class="btn" href="https://www.youtube.com/@SHOLAVERSETV" target="_blank" rel="noopener">Visit SholaVerse on YouTube ↗</a>
+  <article class="card"><h3>Platform ownership</h3><p>Direct platform strategy, publishing standards, partnerships and business operations.</p></article>
+  <article class="card"><h3>Administration</h3><p>Owner access also includes the Admin content dashboard.</p><button id="ownerToAdmin">Open Admin Dashboard</button></article>
+  <article class="card"><h3>Payments</h3><p>Paystack checkout, payment verification and protected downloads remain pending secure server-side integration. Never place secret keys in this website.</p></article>
+  <article class="card"><h3>Monetisation</h3><p>AdSense, direct advertising, affiliate programmes and sponsored campaigns must be activated separately after approval and configuration.</p></article><article class="card"><h3>Jumia affiliate clicks</h3><p id="affiliateClickSummary">Local browser click count: 0. This is not Jumia-confirmed clicks, orders or commissions.</p></article>
  </div>
 </div></section>
-
-<section class="section" id="contact"><div class="container">
- <div class="sectionhead">
-  <div><span class="eyebrow">Get in touch</span>
-   <h2>Contact SholaVerse</h2>
-   <p>Questions, feedback, advertising and partnership enquiries are welcome.</p>
-  </div>
- </div>
- <div class="grid two">
-  <div class="card">
-   <h3>Contact our team</h3>
-   <p>Use the form to send us a message.</p>
-   <p class="small muted">Please do not submit passwords, payment details or other sensitive information.</p>
-  </div>
-  <form class="panel" id="contactForm">
-   <div class="field">
-    <label for="contactName">Your name</label>
-    <input id="contactName" required maxlength="100">
-   </div>
-   <div class="field">
-    <label for="contactEmail">Email address</label>
-    <input id="contactEmail" type="email" required>
-   </div>
-   <div class="field">
-    <label for="contactSubject">Subject</label>
-    <input id="contactSubject" required maxlength="180">
-   </div>
-   <div class="field">
-    <label for="contactBody">Message</label>
-    <textarea id="contactBody" required></textarea>
-   </div>
-   <button type="submit">Send message</button>
-   <div id="contactStatus" aria-live="polite"></div>
-  </form>
- </div>
-</div></section>
-
-<section class="section" id="newsletter"><div class="container">
- <div class="card">
-  <span class="eyebrow">Stay informed</span>
-  <h2>Get SholaVerse updates</h2>
-  <p class="muted">Receive updates about new articles, books, tutorials and digital opportunities.</p>
-  <form id="newsletterForm" class="searchbar">
-   <input id="newsletterEmail" type="email" required placeholder="Enter your email address">
-   <button type="submit">Subscribe</button>
-  </form>
-  <div id="newsletterStatus" aria-live="polite"></div>
- </div>
-</div></section>
-
-<section class="section" id="accountPage">
- <div class="container">
-  <div class="sectionhead">
-   <div>
-    <span class="eyebrow">Your account</span>
-    <h2>Member dashboard</h2>
-    <p>Manage your SholaVerse account and learning activity.</p>
-   </div>
-  </div>
-  <div class="grid two">
-   <div class="card">
-    <h3>Account information</h3>
-    <p id="memberEmail" class="muted"></p>
-    <form id="profileForm">
-     <div class="field">
-      <label for="profileName">Display name</label>
-      <input id="profileName" maxlength="80">
-     </div>
-     <button type="submit">Save profile</button>
-     <div id="profileStatus" aria-live="polite"></div>
-    </form>
-   </div>
-   <div class="card">
-    <h3>My learning</h3>
-    <p>Access your available learning resources and account information.</p>
-    <button class="secondary" id="backToHome">Return to homepage</button>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="section" id="adminPage">
- <div class="container">
-  <div class="sectionhead">
-   <div><span class="eyebrow">Restricted access</span>
-    <h2>Admin dashboard</h2>
-    <p>Private content management area.</p>
-   </div>
-  </div>
-  <div class="card adminbox">
-   <h3>Content management</h3>
-   <p>Only authorised administrators can access this area.</p>
-   <div class="tabs">
-    <button data-admin-tab="articles">Articles</button>
-    <button class="secondary" data-admin-tab="books">Books</button>
-    <button class="secondary" data-admin-tab="courses">Courses</button>
-    <button class="secondary" data-admin-tab="messages">Messages</button>
-    <button class="secondary" data-admin-tab="advertising">Advertising</button>
-   </div>
-   <div id="adminContent">
-    <p class="muted">Select a management section.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="section" id="ownerPage">
- <div class="container">
-  <div class="sectionhead">
-   <div><span class="eyebrow">Owner access</span>
-    <h2>Owner dashboard</h2>
-    <p>Private SholaVerse owner area.</p>
-   </div>
-  </div>
-  <div class="card adminbox">
-   <h3>Platform overview</h3>
-   <p>Owner-only controls and platform management.</p>
-   <div id="ownerContent">
-    <p class="muted">Owner tools will appear here after secure authorisation.</p>
-   </div>
-  </div>
- </div>
-</section>
-
 </main>
-
-<footer class="footer">
- <div class="container">
-  <div class="footergrid">
-   <div>
-    <a class="logo" href="#home">Shola<span>Verse</span></a>
-    <p>Learn. Explore. Grow.</p>
-    <p class="small">A digital knowledge platform for a smarter future.</p>
-    <a href="https://www.youtube.com/@SHOLAVERSETV" target="_blank" rel="noopener">YouTube ↗</a>
-   </div>
-   <div>
-    <h3>Explore</h3>
-    <a href="#explore">Categories</a>
-    <a href="#articles">Articles</a>
-    <a href="#library">Books</a>
-    <a href="#courses">Courses</a>
-   </div>
-   <div>
-    <h3>Information</h3>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="#advertise">Advertise</a>
-    <a href="#privacy">Privacy policy</a>
-    <a href="#terms">Terms of use</a>
-    <a href="#disclaimer">Disclaimer</a>
-   </div>
-  </div>
-
-  <div class="legal small" id="privacy">
-   <h3>Privacy policy</h3>
-   <p>SholaVerse uses information submitted through account registration, contact and subscription forms to provide requested services and respond to enquiries. Account authentication and selected platform data are handled through Supabase. Do not submit passwords or payment card details through public forms. Third-party services have their own privacy policies.</p>
-  </div>
-
-  <div class="legal small" id="terms">
-   <h3>Terms of use</h3>
-   <p>Content is provided for educational and informational purposes. Users must not attempt unauthorised access, interfere with platform operations or redistribute protected content without permission. Third-party products, services and prices are controlled by their respective providers.</p>
-  </div>
-
-  <div class="legal small" id="disclaimer">
-   <h3>Disclaimer and affiliate disclosure</h3>
-   <p>Articles and resources are not professional financial, investment, legal, tax or medical advice. Digital assets and online opportunities involve risk. Some links may be affiliate links, meaning SholaVerse may earn a commission from qualifying purchases at no additional cost to the buyer. Sponsored content will be identified.</p>
-  </div>
-
-  <p class="small">© <span id="copyrightYear"></span> SholaVerse. All rights reserved.</p>
- </div>
+<footer class="footer"><div class="container footergrid">
+ <div><a class="logo" href="#home">Shola<span>Verse</span></a><p>Learn • Explore • Grow</p><p class="small">© <span id="year"></span> SholaVerse. All rights reserved.</p></div>
+ <div><h3>Explore</h3><a href="#articles">Articles</a><a href="#library">Books</a><a href="#courses">Courses</a><a href="#services">Services</a></div>
+ <div><h3>Information</h3><a href="#privacy">Privacy Policy</a><a href="#terms">Terms of Use</a><a href="#disclaimer">Disclaimer</a><a href="#contact">Contact</a><button class="secondary" id="accountFooter">Account</button></div>
+</div>
+<div class="container legal small" id="privacy"><h3>Privacy Policy</h3><p>SholaVerse may collect information you submit through account registration, contact forms and newsletter subscriptions. We use this information to provide requested services, respond to enquiries and send updates you have requested. Do not submit sensitive personal information through public forms. Where third-party services such as Supabase, YouTube, affiliate partners or advertising providers are used, their own privacy policies and terms may also apply. You may contact us to request help with your submitted information.</p></div>
+<div class="container legal small" id="terms"><h3>Terms of Use</h3><p>Content on SholaVerse is provided for general educational and informational purposes. You may not misuse the website, attempt unauthorised access, copy or redistribute protected material without permission, or interfere with site operations. Product availability, prices and third-party services are controlled by their respective providers. Terms may be updated as the platform develops.</p></div>
+<div class="container legal small" id="disclaimer"><h3>Disclaimer & Affiliate Disclosure</h3><p>Articles and resources are educational and are not professional financial, investment, legal, tax or medical advice. Digital assets and online opportunities involve risk; carry out independent research before making decisions. Some links may be affiliate links. SholaVerse may earn a commission if you make a qualifying purchase through such links, at no additional cost to you. Sponsored material will be clearly identified.</p></div>
 </footer>
-
-<div class="modal hidden" id="authModal">
- <div class="modalbox">
-  <div class="sectionhead">
-   <h2 id="authTitle">Your SholaVerse account</h2>
-   <button class="secondary" id="closeAuth">Close</button>
-  </div>
-  <div class="tabs">
-   <button data-auth-mode="login">Sign in</button>
-   <button class="secondary" data-auth-mode="signup">Create account</button>
-   <button class="secondary" data-auth-mode="reset">Reset password</button>
-  </div>
-  <form id="authForm">
-   <div class="field hidden" id="nameWrap">
-    <label for="authName">Display name</label>
-    <input id="authName" maxlength="80">
-   </div>
-   <div class="field">
-    <label for="authEmail">Email address</label>
-    <input id="authEmail" type="email" required autocomplete="email">
-   </div>
-   <div class="field" id="passwordWrap">
-    <label for="authPassword">Password</label>
-    <input id="authPassword" type="password" minlength="8" autocomplete="current-password">
-   </div>
-   <div class="field hidden" id="confirmWrap">
-    <label for="authConfirm">Confirm password</label>
-    <input id="authConfirm" type="password" minlength="8">
-   </div>
-   <button type="submit" id="authSubmit">Sign in</button>
-  </form>
-  <div id="authMsg" aria-live="polite"></div>
-  <div id="profileBox" class="hidden">
-   <h3>Account signed in</h3>
-   <p id="profileEmail" class="muted"></p>
-   <button id="openDashboard">Open dashboard</button>
-   <button class="secondary hidden" id="openAdmin">Open Admin dashboard</button>
-   <button class="secondary hidden" id="openOwner">Open Owner dashboard</button>
-   <button class="secondary" id="signOut">Sign out</button>
-  </div>
- </div>
-</div>
-
-<div class="modal hidden" id="recoveryModal">
- <div class="modalbox">
-  <h2>Choose a new password</h2>
-  <form id="recoveryForm">
-   <div class="field">
-    <label for="newPassword">New password</label>
-    <input id="newPassword" type="password" minlength="8" required>
-   </div>
-   <div class="field">
-    <label for="newPasswordConfirm">Confirm new password</label>
-    <input id="newPasswordConfirm" type="password" minlength="8" required>
-   </div>
-   <button type="submit">Update password</button>
-  </form>
-  <div id="recoveryMessage" aria-live="polite"></div>
- </div>
-</div>
+<div class="modal hidden" id="authModal"><div class="modalbox">
+ <div class="sectionhead"><h2 id="authTitle">Your account</h2><button class="secondary" id="closeAuth">Close</button></div>
+ <div class="tabs"><button data-auth-mode="login">Sign in</button><button class="secondary" data-auth-mode="signup">Create account</button><button class="secondary" data-auth-mode="reset">Reset password</button></div>
+ <form id="authForm"><div class="field hidden" id="nameWrap"><label>Display name</label><input id="authName" maxlength="80"></div><div class="field"><label>Email</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field" id="passwordWrap"><label>Password</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password"></div><div class="field hidden" id="confirmWrap"><label>Confirm password</label><input id="authConfirm" type="password" minlength="8"></div><button id="authSubmit">Sign in</button></form>
+ <div id="authMsg" aria-live="polite"></div><div id="profileBox" class="hidden"><h3>Your profile</h3><p id="profileEmail" class="muted"></p><button id="adminOpen" class="hidden">Open private Admin dashboard</button><button id="ownerOpen" class="hidden">Open private Owner dashboard</button><button class="secondary" id="signOut">Sign out</button></div>
+</div></div>
 </div></div>
 <script>
 /* SholaVerse consolidated frontend. Only the public Supabase publishable key belongs here. */
@@ -409,9 +208,9 @@ function showAccountControls(){const signed=!!currentUser;$("accountBtn").classL
 async function loadMyOrders(){if(!currentUser){$("myOrders").innerHTML='<p class="muted">Sign in to view your orders.</p>';return;}const {data,error}=await db.from("sholaverse_orders").select("id,item_type,item_title,amount_kobo,currency,payment_status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error){$("myOrders").innerHTML='<p class="muted">Order history is not available yet. Secure payment integration may still be pending.</p>';return;}$("myOrders").innerHTML=(data||[]).length?(data||[]).map(o=>`<article class="card"><b>${esc(o.item_title||"Order")}</b><p>${esc(o.item_type||"")} · ${esc(o.payment_status||"pending")}</p><p>${esc(o.currency||"NGN")} ${(Number(o.amount_kobo||0)/100).toLocaleString()}</p><small class="muted">${esc(o.created_at||"")}</small></article>`).join(""):'<p class="muted">No orders found on this account.</p>';}
 async function checkUser(user){currentUser=user||null;isAdmin=false;isOwner=false;if(currentUser){const {data,error}=await db.from("profiles").select("display_name,role").eq("id",currentUser.id).maybeSingle();if(error)console.warn("Profile lookup:",error.message);isAdmin=["admin","owner"].includes(data?.role);isOwner=data?.role==="owner";showAccountControls();$("authModal").classList.add("hidden");$("dashboardPanel").hidden=!(!isAdmin&&!isOwner);$("adminPanel").hidden=!isAdmin;$("ownerPanel").hidden=!isOwner;if(isOwner){location.hash="ownerPanel";routePage();updateAffiliateSummary();}else if(isAdmin){location.hash="adminPanel";routePage();adminTab("article");}else{await loadMyOrders();location.hash="dashboardPanel";routePage();}}else{$("dashboardPanel").hidden=true;$("adminPanel").hidden=true;$("ownerPanel").hidden=true;showAccountControls();location.hash="home";routePage();}}
 async function authSubmit(e){e.preventDefault();if(authBusy)return;authBusy=true;$("authSubmit").disabled=true;try{const email=$("authEmail").value.trim(),password=$("authPassword").value;let result;if(authMode==="signup"){if(password!==$("authConfirm").value)throw Error("Passwords do not match.");result=await db.auth.signUp({email,password,options:{data:{display_name:$("authName").value.trim()},emailRedirectTo:new URL("./",window.location.href).href}});if(result.error)throw result.error;message("authMsg","Account created. Check your email and use the verification link to activate your account.","success");}else if(authMode==="reset"){result=await db.auth.resetPasswordForEmail(email,{redirectTo:new URL("./",window.location.href).href});if(result.error)throw result.error;message("authMsg","Password reset email sent. Check your inbox.","success");}else{result=await db.auth.signInWithPassword({email,password});if(result.error)throw result.error;await checkUser(result.data.user);message("authMsg","You are signed in.","success");}}catch(err){message("authMsg",err.message||"Something went wrong.","error");}finally{authBusy=false;$("authSubmit").disabled=false;}}
-async function logoutSholaVerse(){const {error}=await db.auth.signOut();if(error){alert(error.message);return;}await checkUser(null);$("nav").classList.remove("open");location.hash="home";routePage();}
+ async function logoutSholaVerse(){const {error}=await db.auth.signOut();if(error){alert(error.message);return;}await checkUser(null);$("nav").classList.remove("open");location.hash="home";routePage();}
 function adminTab(tab){["article","book","course","manage","inbox","ads"].forEach(x=>$("admin"+x[0].toUpperCase()+x.slice(1)).classList.toggle("hidden",x!==tab));document.querySelectorAll("[data-admin-tab]").forEach(b=>b.classList.toggle("secondary",b.dataset.adminTab!==tab));if(tab==="manage")loadManage();if(tab==="inbox")loadInbox();if(tab==="ads")loadAds();}
- async function saveArticle(e){e.preventDefault();if(!isAdmin||!currentUser)return;const id=$("editArticleId").value;const payload={title:$("aTitle").value.trim(),slug:slugify($("aSlug").value),category:$("aCategory").value,excerpt:$("aExcerpt").value.trim(),content:$("aContent").value.trim(),status:$("aStatus").value,updated_at:new Date().toISOString()};if(payload.status==="published")payload.published_at=new Date().toISOString();const q=id?db.from("articles").update(payload).eq("id",id):db.from("articles").insert({...payload,author_id:currentUser.id});const {error}=await q;if(error)message("articleAdminMsg",error.message,"error");else{message("articleAdminMsg","Article saved.","success");$("articleForm").reset();$("editArticleId").value="";await loadArticles();}}
+async function saveArticle(e){e.preventDefault();if(!isAdmin||!currentUser)return;const id=$("editArticleId").value;const payload={title:$("aTitle").value.trim(),slug:slugify($("aSlug").value),category:$("aCategory").value,excerpt:$("aExcerpt").value.trim(),content:$("aContent").value.trim(),status:$("aStatus").value,updated_at:new Date().toISOString()};if(payload.status==="published")payload.published_at=new Date().toISOString();const q=id?db.from("articles").update(payload).eq("id",id):db.from("articles").insert({...payload,author_id:currentUser.id});const {error}=await q;if(error)message("articleAdminMsg",error.message,"error");else{message("articleAdminMsg","Article saved.","success");$("articleForm").reset();$("editArticleId").value="";await loadArticles();}}
 async function saveBook(e){e.preventDefault();if(!isAdmin)return;const id=$("editBookId").value,isFree=$("bFree").value==="true",price=isFree?0:Number($("bPrice").value||0);if(!isFree&&price<=0){message("bookAdminMsg","Enter this book's own price. Paid books must have a price above zero.","error");return;}const payload={title:$("bTitle").value.trim(),description:$("bDescription").value.trim(),cover_url:$("bCover").value.trim()||null,is_free:isFree,price,currency:"NGN",status:$("bStatus").value};const q=id?db.from("books").update(payload).eq("id",id):db.from("books").insert(payload);const {error}=await q;if(error)message("bookAdminMsg",error.message,"error");else{message("bookAdminMsg","Book listing saved. Its individual free/paid setting and price are preserved.","success");$("bookForm").reset();$("editBookId").value="";await loadBooks();}}
 async function saveCourse(e){e.preventDefault();if(!isAdmin)return;const id=$("editCourseId").value;const payload={title:$("cTitle").value.trim(),category:$("cCategory").value,description:$("cDescription").value.trim(),price:Number($("cPrice").value||0),currency:$("cCurrency").value,status:$("cStatus").value};const q=id?db.from("courses").update(payload).eq("id",id):db.from("courses").insert(payload);const {error}=await q;message("courseAdminMsg",error?error.message:"Course listing saved.",error?"error":"success");if(!error){$("courseForm").reset();$("editCourseId").value="";await loadCourses();}}
 async function loadManage(){if(!isAdmin)return;const [ar,br,cr]=await Promise.all([db.from("articles").select("id,title,status").order("created_at",{ascending:false}),db.from("books").select("id,title,status,is_free,price").order("created_at",{ascending:false}),db.from("courses").select("id,title,status,price,currency").order("created_at",{ascending:false})]);let out="<h3>Articles</h3>";out+=ar.error?`<p>${esc(ar.error.message)}</p>`:(ar.data||[]).map(a=>`<div class="card"><b>${esc(a.title)}</b> · ${esc(a.status)} <button class="secondary" data-edit-article="${esc(a.id)}">Edit</button> <button class="secondary" data-delete="articles" data-id="${esc(a.id)}">Delete</button></div>`).join("")||"<p>No articles.</p>";out+="<h3>Books</h3>";out+=br.error?`<p>${esc(br.error.message)}</p>`:(br.data||[]).map(b=>`<div class="card"><b>${esc(b.title)}</b> · ${b.is_free===true?"Free":money(b.price)} · ${esc(b.status)} <button class="secondary" data-edit-book="${esc(b.id)}">Edit</button> <button class="secondary" data-delete="books" data-id="${esc(b.id)}">Delete</button></div>`).join("")||"<p>No books.</p>";out+="<h3>Courses</h3>";out+=cr.error?`<p>${esc(cr.error.message)}</p>`:(cr.data||[]).map(c=>`<div class="card"><b>${esc(c.title)}</b> · ${esc(c.status)} <button class="secondary" data-edit-course="${esc(c.id)}">Edit</button> <button class="secondary" data-delete="courses" data-id="${esc(c.id)}">Delete</button></div>`).join("")||"<p>No courses.</p>";$("manageList").innerHTML=out;document.querySelectorAll("[data-edit-article]").forEach(b=>b.onclick=()=>editArticle(b.dataset.editArticle));document.querySelectorAll("[data-edit-book]").forEach(b=>b.onclick=()=>editBook(b.dataset.editBook));document.querySelectorAll("[data-edit-course]").forEach(b=>b.onclick=()=>editCourse(b.dataset.editCourse));document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteRow(b.dataset.delete,b.dataset.id));}
@@ -458,3 +257,4 @@ async function buyItem(type,id,button){
 async function init(){ $("year").textContent=new Date().getFullYear();categoryCards();bindForms();bindControls();initCountrySelector();routePage();updateAffiliateSummary();await handleAuthReturn();const {data:{session}}=await db.auth.getSession();await checkUser(session?.user);db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"||event==="SIGNED_OUT"||event==="PASSWORD_RECOVERY"||event==="TOKEN_REFRESHED")setTimeout(()=>checkUser(session?.user),0);});await Promise.all([loadArticles(),loadBooks(),loadCourses()]);}
 init().catch(err=>console.error("SholaVerse initialisation failed:",err));
 </script>
+</body></html>
